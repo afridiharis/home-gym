@@ -13,9 +13,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 CSS = ["src/styles/tokens.css", "src/styles/app.css"]
-JS = ["src/data.js", "src/tower.js", "src/demos.js", "src/guard.js", "src/core.js", "src/notify.js", "@generated",
+JS = ["src/data.js", "src/tower.js", "src/demos.js", "src/guard.js", "src/fuel.js", "src/core.js", "src/notify.js", "@generated",
       "src/ui/kit.js", "src/ui/today.js", "src/ui/player.js", "src/ui/progress.js", "src/ui/moves.js",
-      "src/ui/me.js", "src/ui/onboard.js", "src/ui/sheets.js", "src/ui/main.js"]
+      "src/ui/me.js", "src/ui/onboard.js", "src/ui/sheets.js", "src/ui/fuel.js", "src/ui/main.js"]
 
 
 def sprite():

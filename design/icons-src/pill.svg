@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <g id="Layer_1" data-name="Layer 1">
+    <g id="pill">
+      <path d="M13.6 37.6 L37.6 13.6 C41.135 10.065 46.865 10.065 50.4 13.6 C53.935 17.135 53.935 22.865 50.4 26.4 L26.4 50.4 C22.865 53.935 17.135 53.935 13.6 50.4 C10.065 46.865 10.065 41.135 13.6 37.6 Z M25.6 25.6 L38.4 38.4" fill="none" stroke="#142033" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

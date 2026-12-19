@@ -1,9 +1,17 @@
 {
   "format": "vectorcraft",
   "version": 4,
-  "generator": "VectorCraft 0.14.0",
+  "generator": "VectorCraft 0.24.1",
+  "pdfCompatible": true,
+  "pdf": {
+    "mime": "application/pdf",
+    "blob": [
+      0,
+      26350
+    ]
+  },
   "document": {
-    "version": 1,
+    "version": 3,
     "title": "FORGE icons",
     "units": "Pixels",
     "rulers": "artboard",
@@ -604,6 +612,42 @@
           "x0": 88.0,
           "y0": 528.0,
           "x1": 152.0,
+          "y1": 592.0
+        },
+        "show_center_mark": false,
+        "show_cross_hairs": false
+      },
+      {
+        "id": 51,
+        "name": "shaker",
+        "rect": {
+          "x0": 176.0,
+          "y0": 528.0,
+          "x1": 240.0,
+          "y1": 592.0
+        },
+        "show_center_mark": false,
+        "show_cross_hairs": false
+      },
+      {
+        "id": 52,
+        "name": "scoop",
+        "rect": {
+          "x0": 264.0,
+          "y0": 528.0,
+          "x1": 328.0,
+          "y1": 592.0
+        },
+        "show_center_mark": false,
+        "show_cross_hairs": false
+      },
+      {
+        "id": 53,
+        "name": "pill",
+        "rect": {
+          "x0": 352.0,
+          "y0": 528.0,
+          "x1": 416.0,
           "y1": 592.0
         },
         "show_center_mark": false,
@@ -1495,7 +1539,7 @@
                           "paint": {
                             "type": "none"
                           },
-                          "width": 5.0
+                          "width": 0.0
                         }
                       ]
                     },
@@ -1774,7 +1818,7 @@
                           "paint": {
                             "type": "none"
                           },
-                          "width": 5.0
+                          "width": 0.0
                         }
                       ]
                     },
@@ -2019,7 +2063,7 @@
                           "paint": {
                             "type": "none"
                           },
-                          "width": 5.0
+                          "width": 0.0
                         }
                       ]
                     },
@@ -2230,7 +2274,7 @@
                           "paint": {
                             "type": "none"
                           },
-                          "width": 5.0
+                          "width": 0.0
                         }
                       ]
                     },
@@ -2447,7 +2491,7 @@
                           "paint": {
                             "type": "none"
                           },
-                          "width": 5.0
+                          "width": 0.0
                         }
                       ]
                     },
@@ -2902,7 +2946,7 @@
                           "paint": {
                             "type": "none"
                           },
-                          "width": 5.0
+                          "width": 0.0
                         }
                       ]
                     },
@@ -3385,7 +3429,7 @@
                           "paint": {
                             "type": "none"
                           },
-                          "width": 5.0
+                          "width": 0.0
                         }
                       ]
                     },
@@ -3526,7 +3570,7 @@
                           "paint": {
                             "type": "none"
                           },
-                          "width": 5.0
+                          "width": 0.0
                         }
                       ]
                     },
@@ -7691,6 +7735,365 @@
                 ],
                 "clip": false
               }
+            },
+            {
+              "id": 114,
+              "name": "shaker",
+              "kind": {
+                "type": "group",
+                "children": [
+                  {
+                    "id": 113,
+                    "appearance": {
+                      "items": [
+                        {
+                          "kind": "fill",
+                          "paint": {
+                            "type": "none"
+                          }
+                        },
+                        {
+                          "kind": "stroke",
+                          "paint": {
+                            "type": "solid",
+                            "color": {
+                              "model": "rgb",
+                              "r": 0.078431375,
+                              "g": 0.1254902,
+                              "b": 0.2
+                            }
+                          },
+                          "width": 5.0,
+                          "cap": "Round",
+                          "join": "Round"
+                        }
+                      ]
+                    },
+                    "kind": {
+                      "type": "path",
+                      "path": {
+                        "subpaths": [
+                          {
+                            "anchors": [
+                              {
+                                "p": [
+                                  200.0,
+                                  535.0
+                                ]
+                              },
+                              {
+                                "p": [
+                                  216.0,
+                                  535.0
+                                ]
+                              },
+                              {
+                                "p": [
+                                  216.0,
+                                  543.0
+                                ]
+                              },
+                              {
+                                "p": [
+                                  200.0,
+                                  543.0
+                                ]
+                              }
+                            ],
+                            "closed": true
+                          },
+                          {
+                            "anchors": [
+                              {
+                                "p": [
+                                  196.0,
+                                  543.0
+                                ]
+                              },
+                              {
+                                "p": [
+                                  220.0,
+                                  543.0
+                                ]
+                              },
+                              {
+                                "p": [
+                                  216.5,
+                                  585.0
+                                ]
+                              },
+                              {
+                                "p": [
+                                  199.5,
+                                  585.0
+                                ]
+                              }
+                            ],
+                            "closed": true
+                          },
+                          {
+                            "anchors": [
+                              {
+                                "p": [
+                                  198.0,
+                                  557.0
+                                ]
+                              },
+                              {
+                                "p": [
+                                  218.0,
+                                  557.0
+                                ]
+                              }
+                            ],
+                            "closed": false
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "clip": false
+              }
+            },
+            {
+              "id": 116,
+              "name": "scoop",
+              "kind": {
+                "type": "group",
+                "children": [
+                  {
+                    "id": 115,
+                    "appearance": {
+                      "items": [
+                        {
+                          "kind": "fill",
+                          "paint": {
+                            "type": "none"
+                          }
+                        },
+                        {
+                          "kind": "stroke",
+                          "paint": {
+                            "type": "solid",
+                            "color": {
+                              "model": "rgb",
+                              "r": 0.078431375,
+                              "g": 0.1254902,
+                              "b": 0.2
+                            }
+                          },
+                          "width": 5.0,
+                          "cap": "Round",
+                          "join": "Round"
+                        }
+                      ]
+                    },
+                    "kind": {
+                      "type": "path",
+                      "path": {
+                        "subpaths": [
+                          {
+                            "anchors": [
+                              {
+                                "p": [
+                                  272.0,
+                                  552.0
+                                ],
+                                "in": [
+                                  272.0,
+                                  565.0
+                                ]
+                              },
+                              {
+                                "p": [
+                                  302.0,
+                                  552.0
+                                ],
+                                "out": [
+                                  302.0,
+                                  565.0
+                                ]
+                              },
+                              {
+                                "p": [
+                                  287.0,
+                                  572.0
+                                ],
+                                "in": [
+                                  295.5,
+                                  572.0
+                                ],
+                                "out": [
+                                  278.5,
+                                  572.0
+                                ],
+                                "kind": "Smooth"
+                              }
+                            ],
+                            "closed": true
+                          },
+                          {
+                            "anchors": [
+                              {
+                                "p": [
+                                  302.0,
+                                  556.0
+                                ]
+                              },
+                              {
+                                "p": [
+                                  320.0,
+                                  550.0
+                                ]
+                              }
+                            ],
+                            "closed": false
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "clip": false
+              }
+            },
+            {
+              "id": 118,
+              "name": "pill",
+              "kind": {
+                "type": "group",
+                "children": [
+                  {
+                    "id": 117,
+                    "appearance": {
+                      "items": [
+                        {
+                          "kind": "fill",
+                          "paint": {
+                            "type": "none"
+                          }
+                        },
+                        {
+                          "kind": "stroke",
+                          "paint": {
+                            "type": "solid",
+                            "color": {
+                              "model": "rgb",
+                              "r": 0.078431375,
+                              "g": 0.1254902,
+                              "b": 0.2
+                            }
+                          },
+                          "width": 5.0,
+                          "cap": "Round",
+                          "join": "Round"
+                        }
+                      ]
+                    },
+                    "kind": {
+                      "type": "path",
+                      "path": {
+                        "subpaths": [
+                          {
+                            "anchors": [
+                              {
+                                "p": [
+                                  365.6,
+                                  565.6
+                                ],
+                                "in": [
+                                  362.0653776010829,
+                                  569.134622398917
+                                ]
+                              },
+                              {
+                                "p": [
+                                  389.6,
+                                  541.6
+                                ],
+                                "out": [
+                                  393.1346223989171,
+                                  538.0653776010829
+                                ]
+                              },
+                              {
+                                "p": [
+                                  402.4,
+                                  541.6
+                                ],
+                                "in": [
+                                  398.8653776010829,
+                                  538.0653776010829
+                                ],
+                                "out": [
+                                  405.9346223989171,
+                                  545.134622398917
+                                ],
+                                "kind": "Smooth"
+                              },
+                              {
+                                "p": [
+                                  402.4,
+                                  554.4
+                                ],
+                                "in": [
+                                  405.9346223989171,
+                                  550.865377601083
+                                ]
+                              },
+                              {
+                                "p": [
+                                  378.4,
+                                  578.4
+                                ],
+                                "out": [
+                                  374.8653776010829,
+                                  581.9346223989171
+                                ]
+                              },
+                              {
+                                "p": [
+                                  365.6,
+                                  578.4
+                                ],
+                                "in": [
+                                  369.1346223989171,
+                                  581.9346223989171
+                                ],
+                                "out": [
+                                  362.0653776010829,
+                                  574.865377601083
+                                ],
+                                "kind": "Smooth"
+                              }
+                            ],
+                            "closed": true
+                          },
+                          {
+                            "anchors": [
+                              {
+                                "p": [
+                                  377.6,
+                                  553.6
+                                ]
+                              },
+                              {
+                                "p": [
+                                  390.4,
+                                  566.4
+                                ]
+                              }
+                            ],
+                            "closed": false
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "clip": false
+              }
             }
           ]
         }
@@ -8628,7 +9031,7 @@
     },
     "raster_effects_ppi": 72.0,
     "images": {},
-    "next_id": 113,
+    "next_id": 119,
     "metadata": {
       "author": "",
       "authorTitle": "",
@@ -8638,9 +9041,850 @@
       "copyrightStatus": "unknown",
       "copyrightNotice": "",
       "copyrightUrl": "",
-      "created": 1792610466,
-      "modified": 1792610466
+      "created": 1797710391,
+      "modified": 1797710392
     }
   },
   "images": {}
 }
+ VCBLOBS %PDF-1.7
+%€€€€
+
+1 0 obj
+<</Type/Pages/Count 53/Kids[55 0 R 56 0 R 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R 65 0 R 66 0 R 67 0 R 68 0 R 69 0 R 70 0 R 71 0 R 72 0 R 73 0 R 74 0 R 75 0 R 76 0 R 77 0 R 78 0 R 79 0 R 80 0 R 81 0 R 82 0 R 83 0 R 84 0 R 85 0 R 86 0 R 87 0 R 88 0 R 89 0 R 90 0 R 91 0 R 92 0 R 93 0 R 94 0 R 95 0 R 96 0 R 97 0 R 98 0 R 99 0 R 100 0 R 101 0 R 102 0 R 103 0 R 104 0 R 105 0 R 106 0 R 107 0 R]>>
+endobj
+2 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+3 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+4 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+5 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+6 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+7 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+8 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+9 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+10 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+11 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+12 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+13 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+14 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+15 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+16 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+17 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+18 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+19 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+20 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+21 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+22 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+23 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+24 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+25 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+26 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+27 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+28 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+29 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+30 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+31 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+32 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+33 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+34 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+35 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+36 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+37 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+38 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+39 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+40 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+41 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+42 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+43 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+44 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+45 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+46 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+47 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+48 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+49 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+50 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+51 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+52 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+53 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+54 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]>>
+endobj
+55 0 obj
+<</Type/Page/Resources 2 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 108 0 R>>
+endobj
+56 0 obj
+<</Type/Page/Resources 3 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 109 0 R>>
+endobj
+57 0 obj
+<</Type/Page/Resources 4 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 110 0 R>>
+endobj
+58 0 obj
+<</Type/Page/Resources 5 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 111 0 R>>
+endobj
+59 0 obj
+<</Type/Page/Resources 6 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 112 0 R>>
+endobj
+60 0 obj
+<</Type/Page/Resources 7 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 113 0 R>>
+endobj
+61 0 obj
+<</Type/Page/Resources 8 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 114 0 R>>
+endobj
+62 0 obj
+<</Type/Page/Resources 9 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 115 0 R>>
+endobj
+63 0 obj
+<</Type/Page/Resources 10 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 116 0 R>>
+endobj
+64 0 obj
+<</Type/Page/Resources 11 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 117 0 R>>
+endobj
+65 0 obj
+<</Type/Page/Resources 12 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 118 0 R>>
+endobj
+66 0 obj
+<</Type/Page/Resources 13 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 119 0 R>>
+endobj
+67 0 obj
+<</Type/Page/Resources 14 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 120 0 R>>
+endobj
+68 0 obj
+<</Type/Page/Resources 15 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 121 0 R>>
+endobj
+69 0 obj
+<</Type/Page/Resources 16 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 122 0 R>>
+endobj
+70 0 obj
+<</Type/Page/Resources 17 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 123 0 R>>
+endobj
+71 0 obj
+<</Type/Page/Resources 18 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 124 0 R>>
+endobj
+72 0 obj
+<</Type/Page/Resources 19 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 125 0 R>>
+endobj
+73 0 obj
+<</Type/Page/Resources 20 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 126 0 R>>
+endobj
+74 0 obj
+<</Type/Page/Resources 21 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 127 0 R>>
+endobj
+75 0 obj
+<</Type/Page/Resources 22 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 128 0 R>>
+endobj
+76 0 obj
+<</Type/Page/Resources 23 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 129 0 R>>
+endobj
+77 0 obj
+<</Type/Page/Resources 24 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 130 0 R>>
+endobj
+78 0 obj
+<</Type/Page/Resources 25 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 131 0 R>>
+endobj
+79 0 obj
+<</Type/Page/Resources 26 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 132 0 R>>
+endobj
+80 0 obj
+<</Type/Page/Resources 27 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 133 0 R>>
+endobj
+81 0 obj
+<</Type/Page/Resources 28 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 134 0 R>>
+endobj
+82 0 obj
+<</Type/Page/Resources 29 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 135 0 R>>
+endobj
+83 0 obj
+<</Type/Page/Resources 30 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 136 0 R>>
+endobj
+84 0 obj
+<</Type/Page/Resources 31 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 137 0 R>>
+endobj
+85 0 obj
+<</Type/Page/Resources 32 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 138 0 R>>
+endobj
+86 0 obj
+<</Type/Page/Resources 33 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 139 0 R>>
+endobj
+87 0 obj
+<</Type/Page/Resources 34 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 140 0 R>>
+endobj
+88 0 obj
+<</Type/Page/Resources 35 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 141 0 R>>
+endobj
+89 0 obj
+<</Type/Page/Resources 36 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 142 0 R>>
+endobj
+90 0 obj
+<</Type/Page/Resources 37 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 143 0 R>>
+endobj
+91 0 obj
+<</Type/Page/Resources 38 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 144 0 R>>
+endobj
+92 0 obj
+<</Type/Page/Resources 39 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 145 0 R>>
+endobj
+93 0 obj
+<</Type/Page/Resources 40 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 146 0 R>>
+endobj
+94 0 obj
+<</Type/Page/Resources 41 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 147 0 R>>
+endobj
+95 0 obj
+<</Type/Page/Resources 42 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 148 0 R>>
+endobj
+96 0 obj
+<</Type/Page/Resources 43 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 149 0 R>>
+endobj
+97 0 obj
+<</Type/Page/Resources 44 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 150 0 R>>
+endobj
+98 0 obj
+<</Type/Page/Resources 45 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 151 0 R>>
+endobj
+99 0 obj
+<</Type/Page/Resources 46 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 152 0 R>>
+endobj
+100 0 obj
+<</Type/Page/Resources 47 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 153 0 R>>
+endobj
+101 0 obj
+<</Type/Page/Resources 48 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 154 0 R>>
+endobj
+102 0 obj
+<</Type/Page/Resources 49 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 155 0 R>>
+endobj
+103 0 obj
+<</Type/Page/Resources 50 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 156 0 R>>
+endobj
+104 0 obj
+<</Type/Page/Resources 51 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 157 0 R>>
+endobj
+105 0 obj
+<</Type/Page/Resources 52 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 158 0 R>>
+endobj
+106 0 obj
+<</Type/Page/Resources 53 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 159 0 R>>
+endobj
+107 0 obj
+<</Type/Page/Resources 54 0 R/MediaBox[0 0 64 64]/BleedBox[0 0 64 64]/TrimBox[0 0 64 64]/Parent 1 0 R/Contents 160 0 R>>
+endobj
+108 0 obj
+<</Length 176/Filter/FlateDecode>>
+stream
+xœ¥O11Ûïş Uã&mïHlÀXj&¾Ò‚èdÅrìDò‚ˆˆƒSVÜ:bˆ¥j’T1M÷HÄ@\0¼ 8Ağ ‰DôÁ%Y5ƒ9h)b„[‰ÛbëÜ¯:yB¹\.ßè6=ñ³9±jÿ±İ·ëvŞ4JDEwEs¶8µe4ÔÙWÔ¹¹7´å©Å²ÎÑ êº;FN÷onxŸÜXŒœš·y½„Q}
+endstream
+endobj
+109 0 obj
+<</Length 94/Filter/FlateDecode>>
+stream
+xœ-È±Â0EÑ>SÜb½÷¿í˜	Ò#Ğ¡¤ b}”(İÑùb„˜Í<½òŞQÑ2j:—†Š£Õ›•ày§ñÃ¬˜V¥û‰l8tMˆèÇd¿&;¶é5=şˆÕ®
+endstream
+endobj
+110 0 obj
+<</Length 113/Filter/FlateDecode>>
+stream
+xœ5Ë1Â0DÑ>§øˆµ³¶cûHtÀèPRPq}´†t_ogßÃXÅª¶±–¬õ’•[Å’¼–a%ç~¡òA\/Ô7äx¶ˆş“ˆZØqı%bŠúŒ÷SF'‡Ä)Ÿ_Sb²<–Ûİ"é
+endstream
+endobj
+111 0 obj
+<</Length 161/Filter/FlateDecode>>
+stream
+xœ¥O91ë÷ş Ñœ™äHtÀÒ ¤-¶âû(³é©ÆsØ`ÆEª¡Æ*Í”5TXÜ:	¨W8>`ÜÀxCZ@û	jéA^Ò¹ts(Cze@‰ò §J¾²“¼qp$YÛÂ`MVŒE}N[,„ß?c{mÏí¾¦‹·™.lzUhœ"ŸM ls;‹Ætşè,B›
+endstream
+endobj
+112 0 obj
+<</Length 184/Filter/FlateDecode>>
+stream
+xœ•;B1Eû¬ân€ÈŸ8vV0°„'BCÛÅF¯¥³¯ı ƒ@Ø1vj‚Ş°ÜA•<š²º*‹µAª‚ã/0ö`Ü À„;Å,~¡.+Q÷jŸlô7ôÏ¢A“EC³7i–›öqV+)§r(/_~^ Éè€XCƒj.‰¼%sI:hãÏF¦2¹;6>÷Lá)ŸìI=6şúËR®å\eZK÷
+endstream
+endobj
+113 0 obj
+<</Length 190/Filter/FlateDecode>>
+stream
+xœ•=nÃ0…wâ] IQ$}‚Ù’Á@RÎ.½~!Úmœ1ùéıP0„ã J0Å|UòĞÆÍ;¨²tH@Upş@ÇG0¾ êh;Ôx4ÚF¦|Z ¦6HĞöäé¢?MÚ¨ËF\ ²•tº¿·$åRNåñæ—¾oP3ğmà^‡ŒbU“ G–q`†ú*ÈU=ö†±Ij«w’Á2Å†à?Ú²ô)^O™Ëg¹–Ó/VxRo
+endstream
+endobj
+114 0 obj
+<</Length 190/Filter/FlateDecode>>
+stream
+xœ•Kn1D÷>E] «¿şœ ;à#A²Éõ£î”°dåòókw=À ŒƒË@3,wP¥>LY»ƒ*‹Û$UÁù0`|ÁĞpÏÓÖbAZ‹dB(	İœ	ÑtøÏÑ¤Tƒl!ˆÂk¹”Sy¼Ùöû7­æ,Ñj¨4àÖ*¦àâ­c»ÔÁÚ»¿lwN-b¯m4™©îc¾æ!=WŒíÿüg±¥|–k9ıq‚MÖ
+endstream
+endobj
+115 0 obj
+<</Length 172/Filter/FlateDecode>>
+stream
+xœ•;1Dûœb.°‘?É${$º…#¬±4\9AKeëùyì;Á¤˜¨Ö’¥õâê­B²Z-³$;T<¡ØCqÍP+6°•hn ^‚QZÚáÃ©¥bÑl Ë é˜–tÿó•Ç¤Âæ¤pË¡)HÏìô¸J¶(+ØdŒlşc7Œ0VcÓæ¯n>2ÌÃø¨?öû5]Ò)-/,C=
+endstream
+endobj
+116 0 obj
+<</Length 175/Filter/FlateDecode>>
+stream
+xœ•AN1ïyE}€(¶ãLò$nË>a$@hrX.|9#X®{ê’ºİîB¡ğ"®ì“’ËÖ«‰mNÉ¢^GQJV^Ÿq¾^>iH-L¼/8PAL™X_püÂ¤6D^kKÏ#]Ó%İôõNGt0CMs„’[o:1Gâ³#Û²c££åÖÁ~‚ŸÇş/¯¶ZÔ¢å^®¶¾ÿœSöô‘ŞÒå4C»
+endstream
+endobj
+117 0 obj
+<</Length 118/Filter/FlateDecode>>
+stream
+xœ5Ë±Ã0DÑŞSü,ğ(1–&à.Éî»H•õƒHP÷ùü ck­(œãÂ’mµdå-°$ÒÌ±ä<ï_Äx#7ZáB
+d<F»õ>Æ•òŒÊ_•[_„¬{ëuS¦:-û´ìœËkyü [ô$f
+endstream
+endobj
+118 0 obj
+<</Length 101/Filter/FlateDecode>>
+stream
+xœ=Ë±Â0†ÑŞS|Äºÿ|gã	Ò#Ğ ”T¬B‘î5ïƒ0ŒE,¥óÜ±jãMm$VåÓ«ÎıJòE¬ˆ7.g;šBl¸õSE?ä‰”‡d§şu+¯ò(·P¸F
+endstream
+endobj
+119 0 obj
+<</Length 188/Filter/FlateDecode>>
+stream
+xœ•;1Dûœb.@ä_>>İÂ"BP@ÃõQ²,%U&o<öÜÁ 6Œd'A»"•jÊZ(²$sPì·Hx‚±ãñ
+¦ŒÄ,†+Ä3˜¹³Ú•V¦ôesb™3ûaJÖÎ”êì†C˜ÂıßÆÄ¼’	LIK*½T´,¦`Ò˜ D±û]7hÇÜÛÍ«lÿycnÑÇoÆå³pÈ¶º6ÀèôÎ-[8‡c˜^ŸOÉ
+endstream
+endobj
+120 0 obj
+<</Length 137/Filter/FlateDecode>>
+stream
+xœ5»Ã@C{OÁ|ÅûN ]’Üv‘*ë:Ç©Rü€0VbUq°8¶–¬õ,ªX¢—<ÌaÉñ¼¡àââUUq [Ÿn‡ÿl:ï©»	jõ4tA=Oİ ÁÄ6Ú‰§^…8T#iS|G‹•ZA–k…;²ùÅ¢ly-=-"
+endstream
+endobj
+121 0 obj
+<</Length 204/Filter/FlateDecode>>
+stream
+xœ5»mCQC{OÁ,èCı&.É¯	¸H•õƒkÀ-ÅCú…A¡¸î¤ÂÒq= ¢=‹N¨˜'W*Ï7$ş`x‡áÅ`¬w56Å;uÁl)LMXÖfÈzøÀÌÅÓÓp©â1Ú0QF€™B,(S+eâäÅ
+{è‡í/mÂHÑÍg„SÙOãYƒKXè&Å*˜°™*°OCÁ|e¢ò(óç´j9İgî¡˜çø
+P“©Ü}ıáº}ß¾nÿ¦C
+endstream
+endobj
+122 0 obj
+<</Length 152/Filter/FlateDecode>>
+stream
+xœµOAÂ0»çşÀª$mHû¤İO¨b‡qáû¨«€]9pŠÅv¼BÀ`‚Á4CLQp`Ï)JtQK…§#OFn°£d,°ä!§â±Q‹Â}‘:SFí(jcõD’nNmV˜¿/¶}Ö½¦±îÕĞ7ã£iñı©J3i¢õ×ëzuÏ;Ít¡éÕ¸J/
+endstream
+endobj
+123 0 obj
+<</Length 106/Filter/FlateDecode>>
+stream
+xœ•Í±Â@Ñ|«˜|Ú¿çÛ³+@"3”€ÙIhŸ Q€³Ñ$oG8Î †T¢Ü6¼xŸÆªÚ^mœ=ğ\N4>ˆ3âEÖy°‘ÙQ8ëïÕé_¬ö´«-¶ÕŞÂİ–/·)z
+endstream
+endobj
+124 0 obj
+<</Length 83/Filter/FlateDecode>>
+stream
+xœÅ±ƒ@DÑœ*~œfönT€D”àÌ:G´xÉûc„ß¢‰ï…Š¦¹U×)Qqd[¨ÇJrc6ÌWÂâ">DT:i¼$}8‡ı9a
+endstream
+endobj
+125 0 obj
+<</Length 87/Filter/FlateDecode>>
+stream
+xœ%È±	„@EÑÜ*nï}gğ[`¶k	f¢‘íšÎ…¢7}&QÅv¢¢1ëàal¨8Z¨ÿ™ÆY0;áLÎWÉ%BïÕOG·v¿b
+endstream
+endobj
+126 0 obj
+<</Length 80/Filter/FlateDecode>>
+stream
+xœ%Æ±€ EÁœ*^0ÿ¬À3µ3G#Û7p£}0„ˆF´6áEœ%µ^²åVQ2¯e–£äì•cÅ¸°Şquîÿîp„íôX
+endstream
+endobj
+127 0 obj
+<</Length 87/Filter/FlateDecode>>
+stream
+xœ%É1@@FáŞ)ŞlæŸÙµœ@¢ÃtB¡r}A÷ò½a­h½Ëx6¶KVûŠZ°$/y0Ç’³ŒnÄ„Øñ^hNBÂ=8¾úí½Ÿ5k3?uçF
+endstream
+endobj
+128 0 obj
+<</Length 87/Filter/FlateDecode>>
+stream
+xœÈ±„@EÁœ*^¬¾í]ÙT€DÆ]	d‚‹®}$&œ†³1Çp¼‹ãFMY=,r f>ú"GÍù¬şÆIdbUÜÄ’¸Šë=÷âš¾Óş ¬¹k
+endstream
+endobj
+129 0 obj
+<</Length 85/Filter/FlateDecode>>
+stream
+xœÈ±€0EÁ)ŞDßÆQœ	è€èT¬Ä•÷`1c„ğÇŠZÆdS«¨˜×èrTœm¦òb,'Ñ:–ÉMÔ+¹şsO®aÖ¬n
+endstream
+endobj
+130 0 obj
+<</Length 84/Filter/FlateDecode>>
+stream
+xœ%È±€0EÁ)ŞDßNa$:`:”T¬OÁ•÷`1cxÅ‹¸:JškÉ–ç@É<Ê"GÉ9V‚cÃ¸‰"\¢“p¨ÿµáöªM=
+endstream
+endobj
+131 0 obj
+<</Length 153/Filter/FlateDecode>>
+stream
+xœMKÂ0D÷=Å\ ‘ÿMN€Ôp„lj¬¸>JR
++Ÿ=¿À fÆ#Ô”hÉ¦¬‹ƒ‹[!%ÁíÇŒŒ'B2„ûP¢‰Ì„F*n
+QAXîµ"¼ŒyÇñoh÷¦ˆ†ı4pwZ­¿ó·àÓpüS§ÇÈ¿5EŒaÎÚ˜[Wå/;¶é>]?¼}7¢
+endstream
+endobj
+132 0 obj
+<</Length 96/Filter/FlateDecode>>
+stream
+xœ-Š;ƒ0{Ÿb.kÆË	"¥Kr„ H•ë#ª7šy?AxŒqK–©Ò3\½7¤ªµ˜Åj|4ş(/”¬'Ş±ybÆ5.i/+‘÷+òŠå[Ş'¥o
+endstream
+endobj
+133 0 obj
+<</Length 93/Filter/FlateDecode>>
+stream
+xœ=È±Â@DÑÜUü|šÙ½Õ ‘J Cv@DûÈŞ#ÄjÖ9É˜ÜÔ4fOç(ÔÕO
+Ô‚ë™â…¹`8DŒÎñUº³c)ı¯>—¿Û—Û²½@=
+endstream
+endobj
+134 0 obj
+<</Length 150/Filter/FlateDecode>>
+stream
+xœMN9Ã0Ûó
+~ %Ù±ü‚ÙÚ>ÁKQ$C§~¿°¶™x@¤ø‚€ fÁ,y©£î``öhb9A4ÅBƒâvAÂ‚‚'ÄhY°wfô ‰š!%%LJïX¡Êã¢ûÆS¦©ÖUs;şÍ±w5¬§M÷%¿ÌwW#Q"ö±ƒmx¯±mºO×2ª5-
+endstream
+endobj
+135 0 obj
+<</Length 105/Filter/FlateDecode>>
+stream
+xœEÉ½Â0 áŞSÜ±ŞgO€”2B„ì‚Šõ‘ ‚îÓİEe±µàÖ8&’%Zqõ¨HV«¥‹!Ù¸]¨¼P6”ÖW,œ‰›â,~:ïH÷¯[g~ä¢çwù·ÎH{º¾¶Wû
+endstream
+endobj
+136 0 obj
+<</Length 134/Filter/FlateDecode>>
+stream
+xœUÍ½Â@à>S¼ròoì› ‰!BIAÅúèœHˆÊŸılù03fuJbİA"MYÃAÅ­“€šà~ãÆŒt	H7ì0âÒVRîØ*ı©Òé	;oJé#ŠŞ,‚yJÂ¡yÔš½¹H.Ç¼ÿİŒ.kk¨~=¦ÛÑ­,Ù
+endstream
+endobj
+137 0 obj
+<</Length 164/Filter/FlateDecode>>
+stream
+xœM»Â@DsW1ø´ÿÛ« ‰(Á	Bv@DûèÎÆ"š·³¿yƒA ÌŒÙŒ ’X6P¡š¦¬ÕA…Å­‘€Šà~ãÆŒÌJÛ i‚u§ÔÂ¡æ°ø‘Ô€UºÀ’JjøágşïôªÉ˜Êq…5…²û|Òş}°(·¤“HéñY"C*>şw]`Õ‰İïıs§WÜ°LéöÌğ9U
+endstream
+endobj
+138 0 obj
+<</Length 173/Filter/FlateDecode>>
+stream
+xœU1NCADûŠ¹@,Ûc¯½'@J8ÂoJ
+*®öIèG3ÏŸ0('Ã)½Aoì7¨huĞX	óŒ©Çë_0œaø@²à=qCÆ]‘ÃàU¿DËEQ rŸéXlïÈÒ?OQÚ,àÓ¥»ƒÏÑ3Ë:úË²#kÀÛÖ²U”Fx‡Ì˜=íB¥®©
+sXıËÆÜoªÉ6*j‰¦Zh†}{Û.ßÍc=~
+endstream
+endobj
+139 0 obj
+<</Length 116/Filter/FlateDecode>>
+stream
+xœMÌ»1DÑÜUÜÖz?*@Ú(!6 ¢}´,–Èf4óB„EYªVÜ:·ÉÒzqõHV‹2Äl\No”åAµÀú`£ú¡'µ¬µŸ\c—.¾Ëşõ]¤;5úüi6ûf3‹~déšÎ D$*
+endstream
+endobj
+140 0 obj
+<</Length 125/Filter/FlateDecode>>
+stream
+xœ=Ë±1Fáş¦xÙ‰s¾L€DŒ@ƒP® b}ä£Ê§÷;oA8ÅcºòØ‘$¾YÑâIš«5ÉHÊÜÎT>(”*”ÕÙ©6Ğ&=¦?Æ´<½Ísotr¦Ô(W:v”À(157-J9ÊÄï×(}¹/×/Ïs+ò
+endstream
+endobj
+141 0 obj
+<</Length 156/Filter/FlateDecode>>
+stream
+xœM±mAó¯bĞ{äñ¨
+8³]Â'‚ Ü¾ğ÷
+íË]òaq©"”ìO¬Ù¬pùXSqµµÎÏÁ?âñ@İğQ<Q<yâ3N½û›ª•ç¨Ÿ”„åÊº#©)=bœ†ÅghM«ì êÈ
+Ÿ…Ôñé« ãeH¯@*¼ÆrİDšxG§÷í¾ınß/–û1ù
+endstream
+endobj
+142 0 obj
+<</Length 127/Filter/FlateDecode>>
+stream
+xœEŒ91s^ÑX•Ë^¿€*2à	dÔn@Ä÷)›+ukæ¡(‹±X««ÜvT´­%,Z¢b¥«£â\$OŒÆ×•ÈÎ>SÑÎ†­U‚h&9¸wiD¯’7¯Ÿ›Ÿ®FÔølE[n9ÙÛ­aû×¶®‡ó!¾(Ÿ
+endstream
+endobj
+143 0 obj
+<</Length 178/Filter/FlateDecode>>
+stream
+xœ=Ï½1àş¦xù'‰	è€®A(WP±>:'¡ÊgÉy¶?`ÆEjFæŠı %2ÏÊj”XJn$ $x\QğãÆâZ”<Ô‡Ì–\SËP’	oVãİ!Ş’šŒ2âÖ‡(Ì¢gLéÛkºâ€Xõ!ã¿JÊìbk©8›Bm†Û9sìzf(¯ŒPd­eY²6o‹½çG(ÓıTäÒPßÛı‚Fæ
+endstream
+endobj
+144 0 obj
+<</Length 131/Filter/FlateDecode>>
+stream
+xœM=Â0…÷â»@-;vâäHlÀXj&®Z„ÊøşßCQfcöZkÜWT4{¸yVT¬ÔZP)\OTŞgŒ'ŞoÆŠ•Šgc!´IÇ3¥±à#6­w‰u1Bã‹¶†±»Úqğéÿ™fR¾Ì¿­ß‡ezL·éòlÛ*K
+endstream
+endobj
+145 0 obj
+<</Length 102/Filter/FlateDecode>>
+stream
+xœ=É»Â@áÜUL>ı»·÷ª ‰(Á™eD´Kd£oŞB¬Æ!Â*Û‰’Zl¹”ÌK9JÎóFáƒqÇØ‰æä*Î«†s¥“Ûø[ÖëÏæuBuŞqÕ±¼–Ç[=ˆ
+endstream
+endobj
+146 0 obj
+<</Length 102/Filter/FlateDecode>>
+stream
+xœ5‹1Â0û¼b>kï|g;/@¢@‡’‚Šï#Ñf4o!VcM„5*ê#ªÕ¨˜glrTœû…äƒqÅx‘MÔ-8NjÎNFcgÓõø¹YE¨Í:NÚ—Çrû[©x
+endstream
+endobj
+147 0 obj
+<</Length 215/Filter/FlateDecode>>
+stream
+xœ¥‘½mC1„{MqX Dé¤7wIFPcvá*ëÔßKêT$÷ñ(ê… àpa R Úâ¥Ô¤AK†øs:$B|Äç?¸!àŒ„–ˆ'˜F÷ s]Z‘¥™ï išz÷ÄĞÌgšûrîõßÒß²7(‚©zV*´T0Ç^˜‡aÊõ71_b¦
+eç£¹BI¤™v€É–}s§æîûëÇJS<‰-+½ÚTaC¶›mb^ĞLÖÅ6=¤O²ÚÎ€.÷ìMÌš»Û¼³i
+endstream
+endobj
+148 0 obj
+<</Length 112/Filter/FlateDecode>>
+stream
+xœ-Œ½1CûLñ ú~Ée¤ë€Ò ¤+¨X%GõlËöE.)Á8*mWo‰TµŒ.†Tãq#ù¢ì(oÜˆnh›Ğˆ¦¨Wc I¤cma–Wì§¾0ÕŠó\§¬«ÿõ(¯ò,÷…Yÿ
+endstream
+endobj
+149 0 obj
+<</Length 110/Filter/FlateDecode>>
+stream
+xœ-Ë±1@Ñ>Sü.²cûâL€t0B¹‚ŠõQİkŞE6eË$ÄyœH•nj=ª-|HCjãv!ø (/T>„•À{2Q<ì§ïmIÏ¾ô³<ÑæxŒµÍğ=™å^®_’¤
+endstream
+endobj
+150 0 obj
+<</Length 125/Filter/FlateDecode>>
+stream
+xœMŒ±Ã0{OqX )Q”&.Éî«H•õ[.ÒîÿA„UY5*.…m I¢•¬9Ij^º’Œçç‹rGy£½Q<hk”ìÓÅI—˜–k5Óùlj`v´9Ym“›²]ÔRdûï»ÏŸîG#“öåµ<~| '€
+endstream
+endobj
+151 0 obj
+<</Length 247/Filter/FlateDecode>>
+stream
+xœMĞ»mœAàüª˜Dğ1|U @™ì”Â)päö…ıu6”ƒo¸XşA¡x2<y©ÄÛ'T´‡aÑ	óäªCÅñë‰¿0¼Àğ09øDhJºÙ€,!M¡*IFƒl©*ø¶„ê4˜vVã¾Í>2)9™ßË¬“­Tè&|,F'8ÄŞ.ilpJ8?’ÕïáÒW¯¿7zìŸşŸğ¡C	vàĞ‘¨Õ›2dÂBhd#K¯“•LóÜ¡Uj×®=®ë`µ0óH7Éœ°\Ø3~˜svl]/óúó™Ì+{Üı~{¿ı¾½~¼HYš
+endstream
+endobj
+152 0 obj
+<</Length 120/Filter/FlateDecode>>
+stream
+xœMŒ»Â@sW1øô¾÷© ‰(Á’"ÚG‡Ar¶³ÚÙŠ ¬Êêi¤Ûi=\½%RÔ2†RŒû…ärEyâ=ˆv|Ô¢)Ö¾R‰¥Çh~P3¶#õø-OÎˆãkŞôoÎ¾ÚÙ™4¿–Çrû  %c
+endstream
+endobj
+153 0 obj
+<</Length 141/Filter/FlateDecode>>
+stream
+xœU1Â@û¼b?“í[Ëw/@¢pBIAÅ÷‘$’ÂÚÕh½ö
+`VÌ¤À…+¤H4V­á¢æìbb¸_àø@q…âº€aXw×XÔÅô^{T°sK¤c"yÎ™„e*İ¿áĞº_KÇDòmN$»¦ço£çéÂ°€MÁhX¦Çtû@\3j
+endstream
+endobj
+154 0 obj
+<</Length 177/Filter/FlateDecode>>
+stream
+xœ…;n1Dû=Å\À)q(òÒ%9‚#Ø-Rùú†¬-Ü¹ğ3ïıÃ P\¶Õq; ¢#½[„Š5ziƒJÃÏÄ†/şÀ>àt û+í C2XkÃP8‡X?sn+Õº.ÑŒ$¼Tª{4måğLÉmµgÍÏIÌšŸ'{ßî`.úÆ9£Oª®ÍGP)ëöî]F7Ù¾<&qyœì}»o¿Û÷«C_
+endstream
+endobj
+155 0 obj
+<</Length 104/Filter/FlateDecode>>
+stream
+xœEË±Â@ÑÜUL>ı½Û]û*@r”@‚Ñ>:=i4o!fcNKBÎã@EËêÍÚ¨Xïª¨Tn‚Æ†ñ"[âdêÔşS_‡FıkÔéIzà]ã	;µO÷éú—7
+endstream
+endobj
+156 0 obj
+<</Length 139/Filter/FlateDecode>>
+stream
+xœMAÂ0ï}Å|€ÈN¼iú$nÀrAˆ8ñ}Ô¡vmkvıÆ1ŒÓ&Z2}Å’Í-Š—YXò¬X,c)s;#>8œ'‘*ë05R+UÂ—äµDÍ™Ü†tJİïû:â@lƒ*}˜˜®#6rÂèÇø°Ñü'~ÿôéAªÔœ×tŸ®_û.i
+endstream
+endobj
+157 0 obj
+<</Length 218/Filter/FlateDecode>>
+stream
+xœ5P±MEAëÿ^€(NÎIn$:`„ß Ä/¨XİCt–e;¿A8OÄÓ´÷Ü¼g%³7†Öö€[àíÂˆŸ`´²®ª†²m²t™¶ØĞJÛ±
+ô°*)m—wìm:QµÌ]sY=km¨—•O‚\6Q[PÅLãÆ²b¯€†¶kÌsÕƒP·­Y	.‡j>Ã¢ÆjÚ”vƒÚGcò`=eÌu•sùy½ôïÿÛà~û8ùPÎÙãtÊÁ×'?èpİŞo¯¿ 0Ja
+endstream
+endobj
+158 0 obj
+<</Length 122/Filter/FlateDecode>>
+stream
+xœMÍ±1Fá>S¼.²8¹L€t0Bwë£$è>éé·Ÿ(‚°(‹Ö‚7ãv Qêš“¦êHTóÜÄh\N8/”å‰àÉ90-CûTN]½şÔk¸£mö³o×_û^[ûóçÖØ­¸×ñkj×p~äÿ'3
+endstream
+endobj
+159 0 obj
+<</Length 116/Filter/FlateDecode>>
+stream
+xœ5Œ;Â0ûœb.ëyíçÏ	è€#¸A()¨¸>2	ÕV»ó&bkdUÉxcÇ‚Õ–SLÕ±å¹›° îœ‘+‘ªÂ]ì$;h;¨8ê¯B­şr Úşİ|ÎÕiËót”i“ánlËc¹}Š` u
+endstream
+endobj
+160 0 obj
+<</Length 182/Filter/FlateDecode>>
+stream
+xœUAjC1D÷ÿsÉ#Éö	Ùµ=‚7¥$‹®zı`Ç…ŸÍÀ<ôôƒBq1\ÑÆ*Z›ÓX*VÂ»¨|^øƒáÃ˜!‰Xù [ŸÍMw°SŒ6ÑV°7i~š\‹øf\C:=‰ğX´Ÿ·Ğ‰3ÿ©pq°¶ÙVŞÁêûH³2ûV9MË|1Ì²}âE3ÏÛÆıíßq|ƒµÎ|ıßuzdNãëøx¥«EJ
+endstream
+endobj
+161 0 obj
+<</Title(FORGE icons)/Creator(VectorCraft)/Producer(VectorCraft)/ModDate(D:20261219195952Z)/CreationDate(D:20261219195951Z)>>
+endobj
+162 0 obj
+<</Length 1062/Type/Metadata/Subtype/XML>>
+stream
+<?xpacket begin="ï»¿" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="xmp-writer"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/"  xmlns:xmp="http://ns.adobe.com/xap/1.0/"  xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"  xmlns:xmpTPg="http://ns.adobe.com/xap/1.0/t/pg/"  xmlns:pdf="http://ns.adobe.com/pdf/1.3/" ><dc:title><rdf:Alt><rdf:li xml:lang="x-default">FORGE icons</rdf:li></rdf:Alt></dc:title><xmp:CreatorTool>VectorCraft</xmp:CreatorTool><pdf:Producer>VectorCraft</pdf:Producer><xmp:ModifyDate>2026-12-19T19:59:52+00:00</xmp:ModifyDate><xmp:CreateDate>2026-12-19T19:59:51+00:00</xmp:CreateDate><xmpTPg:NPages>53</xmpTPg:NPages><dc:format>application/pdf</dc:format><xmpMM:InstanceID>WXwRk5JYPwvvWGdc0lxAGw==</xmpMM:InstanceID><xmpMM:DocumentID>WXwRk5JYPwvvWGdc0lxAGw==</xmpMM:DocumentID><xmpMM:RenditionClass>default</xmpMM:RenditionClass><pdf:PDFVersion>1.7</pdf:PDFVersion></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="r"?>
+endstream
+endobj
+163 0 obj
+<</ViewerPreferences<</DisplayDocTitle true>>/Type/Catalog/Pages 1 0 R/Metadata 162 0 R>>
+endobj
+xref
+0 164
+0000000000 65535 f
+0000000016 00000 n
+0000000441 00000 n
+0000000494 00000 n
+0000000547 00000 n
+0000000600 00000 n
+0000000653 00000 n
+0000000706 00000 n
+0000000759 00000 n
+0000000812 00000 n
+0000000865 00000 n
+0000000919 00000 n
+0000000973 00000 n
+0000001027 00000 n
+0000001081 00000 n
+0000001135 00000 n
+0000001189 00000 n
+0000001243 00000 n
+0000001297 00000 n
+0000001351 00000 n
+0000001405 00000 n
+0000001459 00000 n
+0000001513 00000 n
+0000001567 00000 n
+0000001621 00000 n
+0000001675 00000 n
+0000001729 00000 n
+0000001783 00000 n
+0000001837 00000 n
+0000001891 00000 n
+0000001945 00000 n
+0000001999 00000 n
+0000002053 00000 n
+0000002107 00000 n
+0000002161 00000 n
+0000002215 00000 n
+0000002269 00000 n
+0000002323 00000 n
+0000002377 00000 n
+0000002431 00000 n
+0000002485 00000 n
+0000002539 00000 n
+0000002593 00000 n
+0000002647 00000 n
+0000002701 00000 n
+0000002755 00000 n
+0000002809 00000 n
+0000002863 00000 n
+0000002917 00000 n
+0000002971 00000 n
+0000003025 00000 n
+0000003079 00000 n
+0000003133 00000 n
+0000003187 00000 n
+0000003241 00000 n
+0000003295 00000 n
+0000003431 00000 n
+0000003567 00000 n
+0000003703 00000 n
+0000003839 00000 n
+0000003975 00000 n
+0000004111 00000 n
+0000004247 00000 n
+0000004383 00000 n
+0000004520 00000 n
+0000004657 00000 n
+0000004794 00000 n
+0000004931 00000 n
+0000005068 00000 n
+0000005205 00000 n
+0000005342 00000 n
+0000005479 00000 n
+0000005616 00000 n
+0000005753 00000 n
+0000005890 00000 n
+0000006027 00000 n
+0000006164 00000 n
+0000006301 00000 n
+0000006438 00000 n
+0000006575 00000 n
+0000006712 00000 n
+0000006849 00000 n
+0000006986 00000 n
+0000007123 00000 n
+0000007260 00000 n
+0000007397 00000 n
+0000007534 00000 n
+0000007671 00000 n
+0000007808 00000 n
+0000007945 00000 n
+0000008082 00000 n
+0000008219 00000 n
+0000008356 00000 n
+0000008493 00000 n
+0000008630 00000 n
+0000008767 00000 n
+0000008904 00000 n
+0000009041 00000 n
+0000009178 00000 n
+0000009315 00000 n
+0000009452 00000 n
+0000009590 00000 n
+0000009728 00000 n
+0000009866 00000 n
+0000010004 00000 n
+0000010142 00000 n
+0000010280 00000 n
+0000010418 00000 n
+0000010556 00000 n
+0000010802 00000 n
+0000010965 00000 n
+0000011148 00000 n
+0000011379 00000 n
+0000011633 00000 n
+0000011893 00000 n
+0000012153 00000 n
+0000012395 00000 n
+0000012640 00000 n
+0000012828 00000 n
+0000012999 00000 n
+0000013257 00000 n
+0000013464 00000 n
+0000013738 00000 n
+0000013960 00000 n
+0000014136 00000 n
+0000014288 00000 n
+0000014444 00000 n
+0000014593 00000 n
+0000014749 00000 n
+0000014905 00000 n
+0000015059 00000 n
+0000015212 00000 n
+0000015435 00000 n
+0000015600 00000 n
+0000015762 00000 n
+0000015982 00000 n
+0000016157 00000 n
+0000016361 00000 n
+0000016595 00000 n
+0000016838 00000 n
+0000017024 00000 n
+0000017219 00000 n
+0000017445 00000 n
+0000017642 00000 n
+0000017890 00000 n
+0000018091 00000 n
+0000018263 00000 n
+0000018435 00000 n
+0000018720 00000 n
+0000018902 00000 n
+0000019082 00000 n
+0000019277 00000 n
+0000019594 00000 n
+0000019784 00000 n
+0000019995 00000 n
+0000020242 00000 n
+0000020416 00000 n
+0000020625 00000 n
+0000020913 00000 n
+0000021105 00000 n
+0000021291 00000 n
+0000021543 00000 n
+0000021686 00000 n
+0000022826 00000 n
+trailer
+<</Size 164/Root 163 0 R/Info 161 0 R/ID[(WXwRk5JYPwvvWGdc0lxAGw==)(WXwRk5JYPwvvWGdc0lxAGw==)]>>
+startxref
+22933
+%%EOF

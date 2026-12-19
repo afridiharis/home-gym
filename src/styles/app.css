@@ -355,3 +355,13 @@ input.rem-time { flex: 0 0 auto; width: auto; min-height: 40px; padding: 6px 10p
 /* the native shell draws under the status bar */
 html.native body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 html.native input, html.native textarea { -webkit-user-select: text; user-select: text; }
+
+/* ---------- Fuel (supplements) ---------- */
+.fuel-row { gap: 10px; }
+.fuel-row .tile { width: 40px; height: 40px; }
+.fuel-row .btn-icon.sm + .btn { margin-left: -4px; }
+.fuel-card summary { list-style: none; cursor: pointer; gap: 12px; }
+.fuel-card summary::-webkit-details-marker { display: none; }
+.fuel-card[open] summary .chev { transform: rotate(180deg); }
+.fuel-card .chev { color: var(--ink-3); width: 18px; height: 18px; transition: transform .2s; }
+.sheet-backdrop.still, .sheet.still { animation: none; }

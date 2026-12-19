@@ -44,6 +44,7 @@ function renderMe() {
       ${rowBtn("progress", 'data-tone="brand"', `Phase ${ph.n} · ${ph.name}`, "Where you are and what unlocks next", "sheet", "phase")}
       ${rowBtn("spine", 'data-tone="bad"', "Back safety", "Traffic-light rules and when to see a doctor", "sheet", "safety")}
       ${rowBtn("split", 'data-tone="good"', "Two sessions in a day", "What's healthy, and how FORGE keeps it that way", "sheet", "multi")}
+      ${rowBtn("shaker", 'data-st="push"', "Fuel · supplements", fuelSettingsSummary(), "sheet", "fuel")}
       ${rowBtn("heart", 'data-tone="good"', "The abs maths", "Protein, deficit, and why no crunches", "sheet", "abs")}
     </div>
 

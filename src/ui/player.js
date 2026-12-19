@@ -356,6 +356,7 @@ function renderDone() {
     ${res.prList.length ? `<div class="card" data-tone="brand"><div class="stack"><span class="row t-strong">${I("trophy")}New personal record${res.prList.length > 1 ? "s" : ""}</span>
       ${res.prList.map((p) => `<span class="t-body">${esc(p.ex)} — <b>${p.timed ? fmtClock(p.val) : p.val + " reps"}</b></span>`).join("")}</div></div>` : ""}
     ${res.badges.map((b) => `<div class="card"><div class="row"><span class="tile" data-tone="brand">${I(BADGE_ICONS[b.id] || "star")}</span><div class="col"><span class="t-cap">Badge earned</span><span class="t-strong">${b.name}</span></div></div></div>`).join("")}
+    ${strengthy ? refuelCard() : ""}
     ${strengthy ? `<div class="card"><div class="stack">
       <span class="t-strong">How did that feel?</span>
       <div class="grid-3">${[["easy", "Easy", "good"], ["right", "About right", "brand"], ["hard", "Hard", "warn"]].map(([v, l, t]) =>

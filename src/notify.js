@@ -14,17 +14,32 @@ const NOTIFY = {
   DAYS: 14,                 // how far ahead reminders are planned
   SNOOZE_MIN: 30,
   MORE_REST_S: 30,
-  ID: { day: 1000, part2: 7001, extra: 7100, snooze: 7501, lapse: 7601, rest: 9001, hold: 9002 }, // day: 1000 + day*100 + kind*20 + nudge
+  ID: { day: 1000, part2: 7001, extra: 7100, snooze: 7501, lapse: 7601, shake: 7301, rest: 9001, hold: 9002 }, // day: 1000 + day*100 + kind*20 + nudge (fuel slots: +60, +61)
   REPEATS: [0, 60, 120, 180, 240], // minutes between nudges; 0 = one alert
   MAX_NUDGES: 8, REPEAT_DAYS: 2,    // repeats are planned for today and tomorrow only (iOS keeps 64 pending at most)
-  CAT: { remind: "FORGE_REMIND", rest: "FORGE_REST" },
+  CAT: { remind: "FORGE_REMIND", rest: "FORGE_REST", fuel: "FORGE_FUEL" },
 };
 const REMIND_KINDS = {
   workout: { icon: "flame", tone: 'data-tone="brand"', name: "Workout" },
   spine: { icon: "spine", tone: 'data-st="floor"', name: "Spine Reset" },
   part2: { icon: "pm", tone: 'data-tone="brand"', name: "Part 2" },
   extra: { icon: "bell", tone: 'data-tone="good"', name: "Reminder" },
+  fuelDay: { icon: "scoop", tone: 'data-st="bar"', name: "Supplements" },
+  fuelNight: { icon: "pm", tone: 'data-st="dips"', name: "Casein" },
+  shake: { icon: "shaker", tone: 'data-st="push"', name: "Shake" },
 };
+const FUEL_KINDS = ["fuelDay", "fuelNight", "shake"];
+// each supplement slot snoozes under its own id, so it can be dropped once ticked; everything else shares one
+const snoozeId = (kind) => (FUEL_KINDS.includes(kind) ? NOTIFY.ID.snooze + 1 + FUEL_KINDS.indexOf(kind) : NOTIFY.ID.snooze);
+/* keep the plan under a cap without losing the "reminders have run out" alert:
+   if the cut ends early, that alert moves to the day after the last one kept */
+function capPlan(plan, max) {
+  const lapse = plan.find((p) => p.kind === "lapse"), rest = plan.filter((p) => p !== lapse);
+  if (!lapse || rest.length < max) return plan.slice(0, max);
+  const kept = rest.slice(0, max - 1), last = kept[kept.length - 1].at;
+  const at = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1, lapse.at.getHours(), lapse.at.getMinutes());
+  return [...kept, { ...lapse, at: at < lapse.at ? at : lapse.at }];
+}
 
 const capBridge = () => (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor : null);
 const isNative = () => !!capBridge();
@@ -132,6 +147,7 @@ function planReminders(now = new Date()) {
       const times = nudgeTimes((isToday && day.at.spine) || spineAlertTime(), "spine", rep);
       times.forEach((hm, i) => { const [t, b] = nudgeCopy("spine", i, times.length); add(NOTIFY.ID.day + d * 100 + 20 + i, atOn(key, hm), "spine", t, b); });
     }
+    planFuelDay(d, key, isToday, day, add);
   }
   if (!day.quiet) {
     // split day: part 1 is logged, part 2 is not — nudge once the gap has passed
@@ -142,6 +158,7 @@ function planReminders(now = new Date()) {
       if (hm || !tooLate(at.getTime())) add(NOTIFY.ID.part2, at, "part2", "Part 2 is ready", "Your muscles have had their break. Finish today's workout.");
     }
     day.extra.forEach((x, i) => add(NOTIFY.ID.extra + i, atOn(today, x.time), "extra", x.label, "Your reminder for today.", { xid: x.id }));
+    planFuelToday(today, day, logs, add);
   }
   // if FORGE isn't opened for two weeks the plan runs out — say so once rather than going silent
   add(NOTIFY.ID.lapse, atOn(dayShift(today, NOTIFY.DAYS), S.profile.time), "lapse", "Your reminders have run out", "Open FORGE to plan the next two weeks. Starting again is always allowed.");
@@ -155,7 +172,7 @@ function todaysReminders(now = new Date()) {
   const spineDone = logs.some((l) => l.type === "spine");
   const rows = [];
   const row = (kind, time, label, done, key = kind) => {
-    const times = kind === "part2" ? [time] : nudgeTimes(time, kind), next = times.find((hm) => atOn(today, hm) > now);
+    const times = kind === "part2" || FUEL_KINDS.includes(kind) ? [time] : nudgeTimes(time, kind), next = times.find((hm) => atOn(today, hm) > now);
     rows.push({ kind, key, time, label, done, off: !!day.off[key], past: !next, next, repeats: times.length > 1 });
   };
   if (R.workout && S.profile.trainDays.includes(now.getDay())) row("workout", day.at.workout || workoutAlertTime(), DAY_TEMPLATES[todaysDayType()].name, mainDone);
@@ -165,19 +182,21 @@ function todaysReminders(now = new Date()) {
     row("part2", day.at.part2 || minToHm(due.getHours() * 60 + due.getMinutes()), "Part 2", false);
   }
   if (R.spine) row("spine", day.at.spine || spineAlertTime(), "Spine Reset", spineDone);
+  fuelReminderRows(now, day, row);
   day.extra.forEach((x) => rows.push({ kind: "extra", key: x.id, time: x.time, label: x.label, done: false, off: false, past: atOn(today, x.time) <= now }));
   return rows.sort((a, b) => hmToMin(a.time) - hmToMin(b.time));
 }
 
 /* ---------- putting the plan on the phone ---------- */
-const toNote = (p) => ({ id: p.id, title: p.title, body: p.body, schedule: { at: p.at, allowWhileIdle: true }, actionTypeId: NOTIFY.CAT.remind, extra: p.extra });
+const toNote = (p) => ({ id: p.id, title: p.title, body: p.body, schedule: { at: p.at, allowWhileIdle: true },
+  actionTypeId: FUEL_KINDS.includes(p.kind) ? NOTIFY.CAT.fuel : NOTIFY.CAT.remind, extra: p.extra });
 let syncChain = Promise.resolve(), syncTimer = null, pushSig = null;
 function syncWebPush() {
   syncChain = syncChain.then(async () => {
     if (!S.reminders.on || !S.profile) return;
     const sub = await pushSub(false);
     if (!sub) return;
-    const plan = planReminders().slice(0, 120).map((p) => ({ id: String(p.id), at: p.at.getTime(), title: p.title, body: p.body, kind: p.kind }));
+    const plan = capPlan(planReminders(), 120).map((p) => ({ id: String(p.id), at: p.at.getTime(), title: p.title, body: p.body, kind: p.kind }));
     const sig = JSON.stringify([sub.endpoint, plan]);
     if (sig === pushSig) return; // nothing changed (most saves during a workout)
     const r = await pushPost("/plan", { sub: sub.toJSON(), plan });
@@ -189,10 +208,12 @@ function syncReminders() {
   if (!isNative()) return webPushReady() ? syncWebPush() : Promise.resolve();
   syncChain = syncChain.then(async () => {
     const pending = (await LN("getPending"))?.notifications || [];
-    const old = pending.filter((n) => n.id < NOTIFY.ID.rest && n.id !== NOTIFY.ID.snooze).map((n) => ({ id: n.id }));
+    // re-plan everything except snoozes; a supplement snooze goes once its slot is ticked or skipped
+    const fuelGone = FUEL_KINDS.filter((k) => fuelSlotSettled(k)).map(snoozeId);
+    const old = pending.filter((n) => n.id < NOTIFY.ID.rest && (n.id < NOTIFY.ID.snooze || n.id > NOTIFY.ID.snooze + 3 || fuelGone.includes(n.id))).map((n) => ({ id: n.id }));
     if (old.length) await LN("cancel", { notifications: old });
     if (!S.reminders.on || !S.profile) return;
-    const plan = planReminders().slice(0, 56); // iOS keeps at most 64 pending
+    const plan = capPlan(planReminders(), 56); // iOS keeps at most 64 pending
     if (plan.length) await LN("schedule", { notifications: plan.map(toNote) });
   }).catch((e) => console.warn("syncReminders", e));
   return syncChain;
@@ -288,16 +309,24 @@ function onAlertAction(ev) {
     } else if (id === "stop") { endRest(); ACTIONS.quit(); }
     return;
   }
+  const forDate = n.extra?.date; // fuel alerts carry the day they were for (a bedtime alert can be answered after midnight)
+  if (id === "took") { // a supplement alert's "Taken": tick it off without opening FORGE
+    fuelTakeSlot(kind, forDate);
+    syncReminders();
+    if (UI.done) renderDone(); else if (!UI.session) render();
+    return;
+  }
   if (id === "snooze") {
-    LN("schedule", { notifications: [{ id: NOTIFY.ID.snooze, title: n.title, body: n.body, actionTypeId: NOTIFY.CAT.remind, extra: n.extra,
+    LN("schedule", { notifications: [{ id: snoozeId(kind), title: n.title, body: n.body, actionTypeId: FUEL_KINDS.includes(kind) ? NOTIFY.CAT.fuel : NOTIFY.CAT.remind, extra: n.extra,
       schedule: { at: new Date(Date.now() + NOTIFY.SNOOZE_MIN * 60000), allowWhileIdle: true } }] });
     return;
   }
   if (id === "skip") {
+    if (forDate && forDate !== todayKey()) { cancelAlert(snoozeId(kind)); return; } // yesterday's alert: nothing left to skip
     const day = reminderDay();
     if (kind === "extra") day.extra = day.extra.filter((x) => x.id !== n.extra?.xid);
     else if (kind) day.off[kind] = true;
-    cancelAlert(NOTIFY.ID.snooze);
+    cancelAlert(snoozeId(kind));
     save(); syncReminders();
     if (!UI.session && !UI.done) render();
     return;
@@ -322,6 +351,7 @@ async function initAlerts() {
   document.documentElement.classList.add("native");
   await LN("registerActionTypes", { types: [
     { id: NOTIFY.CAT.remind, actions: [{ id: "start", title: "Start now", foreground: true }, { id: "snooze", title: `Snooze ${NOTIFY.SNOOZE_MIN} min` }, { id: "skip", title: "Not today", destructive: true }] },
+    { id: NOTIFY.CAT.fuel, actions: [{ id: "took", title: "Taken" }, { id: "snooze", title: `Snooze ${NOTIFY.SNOOZE_MIN} min` }, { id: "skip", title: "Not today", destructive: true }] },
     { id: NOTIFY.CAT.rest, actions: [{ id: "continue", title: "Continue", foreground: true }, { id: "more", title: `+${NOTIFY.MORE_REST_S} s rest` }, { id: "stop", title: "Stop session", foreground: true, destructive: true }] },
   ] });
   capBridge().addListener("LocalNotifications", "localNotificationActionPerformed", (ev) => {

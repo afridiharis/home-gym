@@ -275,7 +275,7 @@ const SHEETS = {
       <button class="btn btn-primary block" data-a="alerts-on">${I("bell")}Turn on alerts</button>
       <p class="t-cap" style="text-align:center">iPhone will ask once. You can change it later in Settings.</p>`;
     const day = reminderDay(), rows = todaysReminders();
-    const live = { workout: "Workout", part2: "Second half", spine: "Daily", extra: "Just today" };
+    const live = { workout: "Workout", part2: "Second half", spine: "Daily", extra: "Just today", fuelDay: "Daily", fuelNight: "Daily", shake: "After training" };
     const state = (r) => r.done ? "Done — no alert" : r.off ? "Off for today" : r.past ? "Time passed" : r.repeats ? (r.next === r.time ? `Then every ${S.reminders.repeat[r.kind] / 60} h until done` : `Next nudge ${fmtHm(r.next)}`) : live[r.kind];
     const rowHtml = (r) => { const k = REMIND_KINDS[r.kind]; const live = !r.done && !r.off && !day.quiet;
       return `<div class="list-row rem-row ${live ? "" : "muted"}" ${k.tone}><span class="tile">${I(k.icon)}</span>
@@ -312,6 +312,9 @@ const SHEETS = {
           <div class="field"><span class="t-cap">Keep nudging until it's done</span>${seg("rem-repeat", NOTIFY.REPEATS, R.repeat.spine, repLabel, "spine")}</div></div>` : ""}
         ${R.repeat.workout || R.repeat.spine ? `<div class="list-row"><span class="tile">${I("moon-z")}</span><div class="col grow"><span class="t-strong">Stop nudging after</span><span class="t-small">Nothing repeats later than this</span></div>
           <input type="time" class="rem-time" id="rem-until" value="${R.until}" aria-label="Stop nudging after"></div>` : ""}
+        ${S.fuel.on ? `<div class="list-row" data-st="push"><span class="tile">${I("shaker")}</span><div class="col grow"><span class="t-strong">Supplements</span>
+          <span class="t-small">${fuelRemindOn() ? `${fuelOn("creatine") || fuelOn("d3") ? `${fmtHm(S.fuel.dayTime)} · ` : ""}${fuelOn("casein") ? `${fmtHm(S.fuel.nightTime)} · ` : ""}shake after training` : "Off"} · <button class="btn-text" data-a="sheet" data-v="fuel">change</button></span></div>
+          <label class="toggle"><input type="checkbox" id="fuel-remind" ${S.fuel.remind ? "checked" : ""} aria-label="Supplement reminders"><span class="tr"></span><span class="th"></span></label></div>` : ""}
         <div class="list-row" data-tone="good"><span class="tile">${I("timer")}</span><div class="col grow"><span class="t-strong">Timer alerts</span><span class="t-small">Rest over and hold done, when FORGE is off screen</span></div>
           <label class="toggle"><input type="checkbox" id="rem-timers" ${R.timers ? "checked" : ""} aria-label="Timer alerts"><span class="tr"></span><span class="th"></span></label></div>
       </div>

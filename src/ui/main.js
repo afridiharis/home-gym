@@ -198,6 +198,7 @@ const ACTIONS = {
     onYes: () => askConfirm({ title: "Really sure?", danger: true, body: "This can't be undone.", yes: "Yes — wipe it", no: "Cancel",
       onYes: () => { localStorage.removeItem(STORE_KEY); S = defaultState(); UI.screen = "today"; UI.ob = { step: 0 }; render(); } }) }),
   "whatsnew-done": () => { S.seenV2 = true; save(); closeSheet(); render(); },
+  ...FUEL_ACTIONS,
 
   /* alerts (iPhone app) */
   "alerts-on": async () => {
@@ -276,11 +277,13 @@ document.addEventListener("input", (e) => {
   if (id === "set-wake" && /^\d{2}:\d{2}$/.test(v)) { S.profile.wake = v; save(); }
   if (id === "set-anchor") { S.profile.anchor = v.slice(0, 60); save(); }
   if (id === "set-name") { S.profile.name = v.trim().slice(0, 30); save(); }
+  fuelInput(e);
 });
 document.addEventListener("change", (e) => {
   const remToggle = { "rem-quiet": () => { reminderDay().quiet = e.target.checked; }, "rem-workout": () => { S.reminders.workout = e.target.checked; },
     "rem-spine": () => { S.reminders.spine = e.target.checked; }, "rem-timers": () => { S.reminders.timers = e.target.checked; if (!e.target.checked) cancelTimerAlerts(); } }[e.target.id];
   if (remToggle) { remToggle(); save(); rerenderSheet(); }
+  if (S.profile && e.target.id?.startsWith("fuel-")) fuelChange(e);
   if (e.target.id === "set-sound") { S.settings.sound = e.target.checked; save(); if (S.settings.sound) { unlockAudio(); sfx("set-done"); } render(); }
   if (e.target.id === "import-file" && e.target.files?.[0]) {
     e.target.files[0].text().then((t) => { const ta = document.getElementById("import-text"); if (ta) ta.value = t; });

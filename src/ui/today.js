@@ -70,6 +70,7 @@ function renderToday() {
   if (!resume) html += heroCard(st);
   html += installCard();
   html += alsoToday(st);
+  html += fuelSection();
   html += weekStrip();
   html += `<p class="t-small" style="text-align:center;padding:4px 12px">${NUDGES[Math.floor(Date.now() / 864e5) % NUDGES.length]}</p>`;
   html += `</div>`;

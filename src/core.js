@@ -53,6 +53,7 @@ const defaultState = () => ({
   seenSwipe: false,  // one-time "swipe between moves" tip
   // iPhone-app alerts (src/notify.js). `day` holds today's overrides only and resets at midnight.
   reminders: { on: false, workout: true, spine: true, spineTime: null, timers: true, repeat: { workout: 0, spine: 0 }, until: "21:30", day: null },
+  fuel: defaultFuel(), // supplements (src/fuel.js): what's taken each day, tubs, reminder times
 });
 
 let S = defaultState();
@@ -157,13 +158,14 @@ function sanitizeState(p) {
   const rd = rm.day;
   if (rd && typeof rd === "object" && isDateKey(rd.date)) {
     const day = { date: rd.date, quiet: !!rd.quiet, off: {}, at: {}, extra: [] };
-    for (const k of ["workout", "spine", "part2"]) {
+    for (const k of ["workout", "spine", "part2", "fuelDay", "fuelNight", "shake"]) {
       if (rd.off && rd.off[k]) day.off[k] = true;
       if (rd.at && isHm(rd.at[k])) day.at[k] = rd.at[k];
     }
     if (Array.isArray(rd.extra)) day.extra = rd.extra.filter((x) => x && isHm(x.time)).slice(0, 8).map((x) => ({ id: strOr(x.id, uid(), 40), time: x.time, label: strOr(x.label, "Reminder", 60) || "Reminder" }));
     s.reminders.day = day;
   }
+  s.fuel = sanitizeFuel(p.fuel);
   return s;
 }
 
