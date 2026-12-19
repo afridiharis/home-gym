@@ -484,7 +484,7 @@ html.native input, html.native textarea { -webkit-user-select: text; user-select
 <main id="app" aria-live="polite"></main>
 <script>
 "use strict";
-const FORGE_VERSION = "c866b4d230";
+const FORGE_VERSION = "5f15b31724";
 /* ============================================================
    FORGE — program data
    Evidence notes: McGill Big 3 protocol, traffic-light pain rules,
@@ -873,7 +873,7 @@ const NUDGES = [
   "A 5-minute session still counts. Showing up IS the workout.",
   "Leg symptoms = stop that exercise. Back-only soreness that fades = usually fine.",
   "Walking is the most underrated back medicine there is. 30 minutes, most days.",
-  "Abs are made in the kitchen, revealed by the deficit, protected by the brace.",
+  "Abs are built by the core work, revealed by the cut, protected by the brace.",
   "You don't need motivation, you need the first 60 seconds.",
   "Step DOWN from the bar. Never drop — the landing is where backs get hurt.",
   "Break up sitting every 20–30 minutes. Your disc pressure resets when you stand.",
@@ -1769,9 +1769,9 @@ const FUEL = {
     url: "https://appliednutrition.uk/products/critical-whey", max: 3,
     how: [
       "<b>One shake = 2 scoops (33 g)</b> in 250–300 ml cold milk or water: about 24 g protein. The scoops are small, so it's always two.",
-      "Your day's total protein matters most (150–170 g). Have it within a couple of hours of training; there's no 30-minute window.",
+      "Your day's total protein matters most ({protein}). Have it within a couple of hours of training; there's no 30-minute window.",
       "On rest days, have a shake only when food leaves you short. Two or three shakes a day is the most worth having.",
-      "Shaken with 300 ml whole milk it's about 320 kcal and 34 g protein, which helps the bulk. Water works if you're full.",
+      "Shaken with 300 ml whole milk it's about 320 kcal and 34 g protein, handy on a bulk. With water it's about 120 kcal, better on a cut or when you're full.",
       "Lots of dairy can mean gas. Fewer shakes or lactose-free milk sorts it.",
     ] },
   casein: { name: "Casein", icon: "pm", attr: 'data-st="dips"', dose: "2 scoops", per: 30, unit: "g", protein: 24, kcal: 103, tub: 1800, tubLabel: "1.8 kg bag",
@@ -1781,7 +1781,7 @@ const FUEL = {
       "<b>2 scoops (30 g) about 30 minutes before bed</b>, shaken with 300 ml milk: about 34 g protein.",
       "It digests slowly, so your muscles get protein through the night. The studies used 30–40 g protein before sleep, which the milk gets you to. With water it's 24 g, still fine if the day's total is met.",
       "It's thick. The label says up to 500 ml liquid, but 300 ml means less to drink before bed; less still makes a pudding.",
-      "Forgot it at night? Have it in the day instead. It counts toward your protein like any other, and it won't make you fat: its calories just count toward the bulk.",
+      "Forgot it at night? Have it in the day instead. It counts toward your protein like any other, and it won't make you fat: its calories just count toward the day's total.",
     ] },
   d3: { name: "Vitamin D3", icon: "pill", attr: 'data-tone="warn"', dose: "1 tablet", per: 1, unit: "tablet", protein: 0, tub: 120, tubLabel: "120 tablets",
     serving: "1 tablet (25 µg)", when: "with lunch", product: "Healthspan Elite Vitamin D3",
@@ -1913,7 +1913,7 @@ function fuelSlotCopy(slot, dateKey) {
   }
   if (slot === "fuelNight") return ["Casein before bed", "2 scoops in 300 ml milk: about 34 g of slow protein for the night. Rinse the shaker after."];
   const plusC = fuelDue("creatine") && !fuelTaken("creatine");
-  return ["Shake time", `2 scoops of whey${plusC ? " + your 5 g creatine" : ""}: ${FUEL.whey.protein} g protein toward today's 150–170 g.`];
+  return ["Shake time", `2 scoops of whey${plusC ? " + your 5 g creatine" : ""}: ${FUEL.whey.protein} g protein toward today's ${proteinText()}.`];
 }
 const fuelRemindOn = () => !!(S.fuel.on && S.fuel.remind);
 const fuelSlotTime = (slot) => (slot === "fuelNight" ? S.fuel.nightTime : S.fuel.dayTime);
@@ -1988,6 +1988,75 @@ function buildFuelICS() {
   return lines.map(icsFold).join("\r\n") + "\r\n";
 }
 
+/* ---------- diet phase: bulk (build the muscle, abs included) or cut (reveal it) ----------
+   Rates are % of bodyweight a week (Iraki 2019; Helms 2014). Protein is g per kg bodyweight a day:
+   on a bulk the gain levels off around 1.6 (Morton 2018), so 1.8–2.0 leaves a margin;
+   a cut needs more to keep the muscle (Helms 2014: about 1.8–2.7). */
+const DIET = {
+  bulk: { protein: [1.8, 2.0], rate: [0.25, 0.5], step: "150–200" },
+  cut: { protein: [2.0, 2.4], rate: [0.5, 1], deficit: "500–750", step: "150–200" },
+};
+const DIET_SOURCES = "Iraki 2019 and Helms 2023 (rate of gain, surplus size), Garthe 2013 (big surpluses add mostly fat), Morton 2018 (protein), Helms 2014 (cutting), Kreider 2017 and Hultman 1996 (creatine water), Dorado 2012 (ab muscle growth), NICE NG246 (waist under half your height). No study pins the body fat at which abs show; 10–12% is the coaches' figure.";
+const DIET_TREND_DAYS = 21, DIET_TREND_MIN = 7, DIET_TREND_SPAN = 14;
+function dietPhase() { return S.settings?.diet === "cut" ? "cut" : "bulk"; }
+function latestKg() { return S.weights.length ? S.weights[S.weights.length - 1].kg : null; }
+function dietTargets(kg = latestKg()) {
+  const d = DIET[dietPhase()];
+  if (!kg) return null;
+  return { protein: d.protein.map((g) => Math.round(kg * g)), rate: d.rate.map((r) => kg * r / 100) };
+}
+/* the day's protein goal as text: from the latest weight, else the 84 kg figures */
+function proteinText() {
+  const t = dietTargets();
+  return t ? `${t.protein[0]}–${t.protein[1]} g` : dietPhase() === "bulk" ? "150–170 g" : "170–200 g";
+}
+/* kg a week from a least-squares line through the last 3 weeks of weigh-ins
+   (smooths out day-to-day water swings); null until there are enough of them */
+function weightTrend(today = todayKey()) {
+  const day = (k) => { const [y, m, d] = k.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+  const t0 = day(today);
+  const pts = S.weights.map((w) => ({ x: day(w.date) - t0, y: w.kg })).filter((p) => p.x <= 0 && p.x > -DIET_TREND_DAYS);
+  if (pts.length < DIET_TREND_MIN) return null;
+  const span = pts[pts.length - 1].x - pts[0].x;
+  if (span < DIET_TREND_SPAN) return null;
+  const mx = pts.reduce((a, p) => a + p.x, 0) / pts.length, my = pts.reduce((a, p) => a + p.y, 0) / pts.length;
+  const sxx = pts.reduce((a, p) => a + (p.x - mx) ** 2, 0), sxy = pts.reduce((a, p) => a + (p.x - mx) * (p.y - my), 0);
+  return { perWeek: sxy / sxx * 7, n: pts.length, span };
+}
+/* creatine pulls water into the muscles while they fill (about 4 weeks at 5 g a day), so the
+   weight trend runs high until its whole 3-week window is past that: returns the date it's clean */
+function creatineFilling(today = todayKey()) {
+  if (!S.fuel?.items?.creatine) return null;
+  const first = Object.keys(S.fuel.log || {}).filter((k) => S.fuel.log[k]?.creatine?.length).sort()[0];
+  if (!first) return null;
+  const clean = dayShift(first, FUEL_SATURATE_DAYS + DIET_TREND_DAYS);
+  return clean > today ? clean : null;
+}
+/* how the trend compares with the phase's target rate. Compared at the 0.1 kg the app shows,
+   so a trend never looks inside the range while being called fast or slow */
+function trendVerdict(tr = weightTrend(), kg = latestKg()) {
+  const t = dietTargets(kg);
+  if (!tr || !t) return null;
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const ph = dietPhase(), bulk = ph === "bulk", lo = r1(t.rate[0]), hi = r1(t.rate[1]);
+  const v = r1(bulk ? tr.perWeek : -tr.perWeek), mid = r1((t.rate[0] + t.rate[1]) / 2);
+  const step = DIET[ph].step, hold = "Hold any change for two weeks before judging it.";
+  const fill = bulk && creatineFilling(), water = fill ? ` Part of this is creatine water until about ${fmtDate(fill)}.` : "";
+  if (v <= 0) return { tone: "warn", ph, state: "wrong", say: bulk
+    ? `You're not gaining yet. If that holds for two more weeks, eat about 300 kcal more a day (a bigger step, since nothing is moving): make your whey shake with whole milk and add a small snack. Just switched to bulking? The trend covers the last 3 weeks, so it lags.`
+    : `You're not losing yet. If that holds for two more weeks, eat about 300 kcal less a day. Just switched to cutting? The trend covers the last 3 weeks, so it lags.` };
+  if (v < lo) return { tone: "warn", ph, state: "slow", say: bulk
+    ? `Slower than the plan.${fill ? " Some of it is creatine water too, so the real gain is slower still." : ""} If it stays like this for two more weeks, eat about ${step} kcal more a day (make your whey shake with whole milk instead of water). ${hold}`
+    : `Slower than the plan. If it stays like this for two more weeks, eat about ${step} kcal less a day. ${hold}` };
+  if (v > hi) return { tone: "warn", ph, state: "fast", say: bulk
+    ? fill ? `Faster than the plan, but it's early: creatine fills your muscles with water over the first 4 weeks, and the trend needs 3 more after that. Leave your food alone until ${fmtDate(fill)}, then judge it.`
+      : `Faster than the plan, so more of it is fat. If it stays like this for two more weeks, eat about ${step} kcal less a day. ${hold}`
+    : `Faster than the plan. The first couple of weeks of a cut drop water, so if it stays like this for two more weeks, eat about ${step} kcal more a day: faster costs muscle and strength. ${hold}` };
+  if (bulk && v > mid) return { tone: "good", ph, state: "on", say: `On plan, at the faster end. That's fine; or trim about 100–150 kcal a day to stay in the lower half, where more of the gain is muscle.${water}` };
+  return { tone: "good", ph, state: "on", say: `Right on plan. Keep eating the way you are.${water}` };
+}
+const fmtKg = (v) => { const r = Math.round(v * 10) / 10; return `${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r).toFixed(1)}`; };
+
 /* ============================================================
    FORGE — core engine
    Store, streak engine (silent freezes + repair), XP,
@@ -2031,7 +2100,7 @@ const defaultState = () => ({
   streak: { current: 0, best: 0, freezes: 0, frozen: {}, lastRepair: null, earnedAt: 0 },
   badges: [],
   weights: [],   // {date, kg}
-  settings: { sound: true, restMain: 120, restAcc: 75, restSpine: 25, alertMin: 15, theme: "auto" },
+  settings: { sound: true, restMain: 120, restAcc: 75, restSpine: 25, alertMin: 15, theme: "auto", diet: "bulk" },
   seenGuide: false,
   createdAt: todayKey(),
   plans: {},         // date -> {mode: "one"|"split", dayType?: a session swapped in for today}
@@ -2123,6 +2192,7 @@ function sanitizeState(p) {
     sound: se.sound !== false, restMain: Math.round(numOr(se.restMain, 120, 30, 600)),
     restAcc: Math.round(numOr(se.restAcc, 75, 15, 600)), restSpine: Math.round(numOr(se.restSpine, 25, 5, 120)),
     alertMin: Math.round(numOr(se.alertMin, 15, 0, 120)), theme: ["auto", "dark", "light"].includes(se.theme) ? se.theme : "auto",
+    diet: se.diet === "cut" ? "cut" : "bulk",
   };
   s.seenGuide = !!p.seenGuide;
   s.createdAt = isDateKey(p.createdAt) ? p.createdAt : todayKey();
@@ -3855,7 +3925,7 @@ function renderProgress() {
   const workouts = S.log.filter((l) => (l.type === "strength" && l.part !== 1) || l.type === "quick").length;
   const unl = nextUnlocks().slice(0, 3);
   const far = ["vpull", "dip", "push", "squat", "vkr"].map((k) => ({ k, f: cameFar(k) })).filter((x) => x.f);
-  const kg = S.weights.length ? S.weights[S.weights.length - 1].kg : null;
+  const kg = latestKg(), diet = dietCardLines(kg);
 
   $app().innerHTML = `<div class="screen">
     <h1 class="t-title" style="margin-top:6px">Progress</h1>
@@ -3893,9 +3963,9 @@ function renderProgress() {
     <section class="card"><div class="stack">
       ${S.weights.length >= 2 ? weightSpark() : ""}
       <div class="row between"><div class="col"><span class="t-strong">${kg ? `${kg} kg` : "No weight logged yet"}</span>
-        <span class="t-small">${kg ? `Protein ${Math.round(kg * 1.8)}–${Math.round(kg * 2.2)} g a day · lose ${(kg * 0.005).toFixed(1)}–${(kg * 0.01).toFixed(1)} kg a week` : "Log it to get your protein and deficit targets"}</span></div>
+        <span class="t-small">${diet.target}</span>${diet.trend ? `<span class="t-small" style="color:var(--${diet.tone === "good" ? "good" : "warn"}-ink)">${diet.trend}</span>` : ""}</div>
         <button class="btn btn-tinted btn-sm" data-tone="brand" data-a="sheet" data-v="weight">Log</button></div>
-      <p class="t-small">Visible abs ≈ 10–14% body fat. That's a 300–500 kcal daily deficit plus the core work you're already doing — no crunches needed.</p>
+      <button class="row between" data-a="sheet" data-v="abs" style="text-align:left;width:100%"><span class="t-small">${diet.note}</span>${I("chev-right", "chev")}</button>
     </div></section>
 
     <h2 class="section-title">Badges</h2>
@@ -4019,7 +4089,7 @@ function renderMe() {
       ${rowBtn("spine", 'data-tone="bad"', "Back safety", "Traffic-light rules and when to see a doctor", "sheet", "safety")}
       ${rowBtn("split", 'data-tone="good"', "Two sessions in a day", "What's healthy, and how FORGE keeps it that way", "sheet", "multi")}
       ${rowBtn("shaker", 'data-st="push"', "Fuel · supplements", fuelSettingsSummary(), "sheet", "fuel")}
-      ${rowBtn("heart", 'data-tone="good"', "The abs maths", "Protein, deficit, and why no crunches", "sheet", "abs")}
+      ${rowBtn("heart", 'data-tone="good"', "The abs maths", absRowSub(), "sheet", "abs")}
     </div>
 
     <h2 class="section-title">Reminders</h2>
@@ -4343,14 +4413,7 @@ const SHEETS = {
       <p class="t-body">FORGE keeps count for you: about 20 hard sets a day is a big day, 26 is the ceiling, and 10–20 per muscle per week is the sweet spot. Walks and Spine Resets don't count against any of it.</p>
       <p class="t-cap">Sources: split-session studies (Häkkinen 1994, Hartman 2007), volume dose–response (Schoenfeld 2017), recovery time-course (MacDougall 1995).</p>`;
   },
-  abs() {
-    const kg = S.weights.length ? S.weights[S.weights.length - 1].kg : null;
-    return `${sheetTop("The abs maths")}
-      <p class="t-body">Visible abs are ~10–14% body fat for most men. The core work you're doing builds them; the deficit reveals them.</p>
-      <div class="grid-2"><div class="stat"><span class="t-num">${kg ? `${Math.round(kg * 1.8)}–${Math.round(kg * 2.2)}g` : "1.8–2.2 g/kg"}</span><span class="t-cap">protein a day</span></div>
-        <div class="stat"><span class="t-num">300–500</span><span class="t-cap">kcal deficit a day</span></div></div>
-      ${ul(["Lose about 0.5–1% of bodyweight a week — faster costs strength.", "Weigh daily, judge by the weekly average.", "Take a week at maintenance every 6–8 weeks.", "If pull-up numbers drop two weeks running, eat a bit more."])}`;
-  },
+  abs() { return absSheet(); },
   guide() {
     return `${sheetTop("iPhone setup")}
       <div class="list">
@@ -4508,7 +4571,7 @@ function fuelSection() {
       <button class="btn btn-text btn-sm" data-a="sheet" data-v="fuel">How to take it ${I("chev-right", "sm")}</button></div>
     ${intro}
     <div class="list">${ks.map(fuelRow).join("")}</div>
-    ${prot ? `<p class="t-cap" style="padding:0 4px">Shakes so far: ${prot} g protein. Aim for 150–170 g today, mostly from food.</p>` : ""}
+    ${prot ? `<p class="t-cap" style="padding:0 4px">Shakes so far: ${prot} g protein. Aim for ${proteinText()} today, mostly from food.</p>` : ""}
     ${lowStock()}`;
 }
 
@@ -4553,7 +4616,7 @@ Object.assign(SHEETS, {
       const it = FUEL[k], t = tubInfo(k);
       return `<details class="card fuel-card" data-k="${k}" ${it.attr}><summary class="row"><span class="tile">${I(it.icon)}</span>
           <span class="col grow"><span class="t-strong">${it.name}</span><span class="t-small">${it.serving} ${it.when}</span></span>${I("chev-down", "chev")}</summary>
-        <div class="stack" style="margin-top:12px">${ul(it.how)}
+        <div class="stack" style="margin-top:12px">${ul(it.how.map((h) => h.replace("{protein}", proteinText())))}
           <div class="row between" style="gap:10px"><span class="t-small"><b>${it.tubLabel}:</b> about ${t.left} of ${t.total} ${it.unit === "tablet" ? "tablets" : "servings"} left${t.runsOut ? `, until around ${fmtDate(t.runsOut)}` : ""}</span>
             <button class="btn btn-secondary btn-sm" data-a="fuel-tub" data-v="${k}">New tub</button></div>
           <span class="t-cap">${esc(it.product)}</span></div></details>`;
@@ -4572,7 +4635,8 @@ Object.assign(SHEETS, {
       <div class="list">${day}${shake}${night}${remind}</div>
       <h3 class="t-head">How to take each one</h3>
       <div class="stack">${details}</div>
-      ${notice("brand", "info", "<b>Food still does the work.</b> About 3,200 kcal and 150–170 g protein a day is what builds size; the shakes just make the protein easy.")}
+      ${notice("brand", "info", fuelFoodNote())}
+      <button class="btn btn-text btn-sm" data-a="sheet" data-v="abs">Your ${dietPhase() === "bulk" ? "bulk" : "cut"} targets and weight trend ${I("chev-right", "sm")}</button>
       ${notice("st:push", "shaker", "<b>The steel shaker:</b> 750 ml, cold drinks only, and dishwasher safe. Rinse it straight after each shake: milk left inside goes sour within hours.")}` : ""}
       <h3 class="t-head">What you take</h3>
       <div class="list">
@@ -4585,6 +4649,13 @@ Object.assign(SHEETS, {
 });
 
 const FUEL_ACTIONS = {
+  "set-diet": (el) => {
+    if (dietPhase() === el.dataset.v) return;
+    S.settings.diet = el.dataset.v === "cut" ? "cut" : "bulk"; save();
+    rerenderFuelSheet(); if (!UI.session) render();
+    showToast(dietPhase() === "bulk" ? "Bulking: targets updated" : "Cutting: targets updated");
+  },
+  "weight-log": (el) => { UI.weightBack = el.dataset.v || null; openSheet("weight"); },
   "fuel-take": (el) => {
     const k = el.dataset.v;
     if (!fuelTake(k)) return;
@@ -4646,6 +4717,70 @@ function fuelChange(e) {
   return true;
 }
 
+/* ---------- The abs maths: bulk now, cut later ---------- */
+function trendRow(kg) {
+  const tr = weightTrend(), v = trendVerdict(tr, kg);
+  if (!tr || !v) return `<div class="list-row" data-tone="brand"><span class="tile">${I("progress")}</span><div class="col grow"><span class="t-strong">Your trend</span>
+      <span class="t-small">Weigh in most mornings. After ${DIET_TREND_MIN} weigh-ins across ${DIET_TREND_SPAN} days, FORGE shows your weekly trend here and whether to eat more or less.</span></div>
+      <button class="btn btn-tinted btn-sm" data-tone="brand" data-a="weight-log" data-v="abs">Log</button></div>`;
+  return `<div class="list-row" data-tone="${v.tone}"><span class="tile">${I("progress")}</span><div class="col grow"><span class="t-strong">Your trend: ${fmtKg(tr.perWeek)} kg a week</span>
+      <span class="t-small">${v.say}</span></div>
+      <button class="btn btn-tinted btn-sm" data-tone="brand" data-a="weight-log" data-v="abs">Log</button></div>`;
+}
+function absSheet() {
+  const kg = latestKg(), ph = dietPhase(), bulk = ph === "bulk", d = DIET[ph], t = dietTargets(kg);
+  const protein = t ? `${t.protein[0]}–${t.protein[1]}` : `${d.protein[0]}–${d.protein[1]}`;
+  const rate = t ? `${bulk ? "+" : "−"}${t.rate[0].toFixed(1)}–${t.rate[1].toFixed(1)}` : `${d.rate[0]}–${d.rate[1]}`;
+  const seg = `<div class="seg" role="group" aria-label="Diet phase">${[["bulk", "Bulking"], ["cut", "Cutting"]].map(([k, l]) =>
+    `<button data-a="set-diet" data-v="${k}" class="${ph === k ? "on" : ""}" aria-pressed="${ph === k}">${l}</button>`).join("")}</div>`;
+  const plan = bulk ? [
+    "Start at about 3,200 kcal a day. For your size that may be only just above maintenance, so the trend above decides, not the number.",
+    "Aim for the lower half of the range: slower gains are mostly muscle, faster ones mostly fat.",
+    "Weigh most mornings, after the toilet and before food. One day means little; the trend is what counts.",
+    "Every week or two, measure your waist at the belly button, first thing. If it grows about 1 cm or more for each kg you gain, eat a little less.",
+    "Spread the protein over 3–5 meals of 30–45 g. Your whey and casein cover two of them.",
+    "Pull-ups and dips may drop about a rep over a few months as you gain: you're lifting more of you. That's expected, not a sign to eat more.",
+    "Bulk for months, not weeks. Switch to Cutting above when your waist is about 4–5 cm bigger than when you started, or you can't see any outline of your abs; at the latest when your waist nears half your height (about 92 cm at 185 cm).",
+  ] : [
+    `Eat about ${d.deficit} kcal a day under maintenance. Coming off the bulk, that's 600–900 kcal less than you were eating; the trend then steers it.`,
+    "Lose at the slower end as you get leaner: faster costs muscle and strength.",
+    "Weigh most mornings and judge by the trend, not one day.",
+    "Keep the protein high and the training hard. That's what tells your body to keep the muscle you built.",
+    "A week at maintenance every 6–8 weeks makes a long cut easier on hunger. It's optional.",
+    "If pull-up numbers drop two weeks running, eat a bit more.",
+  ];
+  return `${sheetTop("The abs maths", bulk ? "Bulking: build them now, show them later" : "Cutting: time to show them")}
+    ${seg}
+    <p class="t-body">${bulk
+      ? "Abs are a muscle like any other: hard sets and enough food make them thicker, and thicker abs show sooner later. While you bulk they sit under a little extra fat. A cut then strips it: most men see a clear six-pack at about 10–12% body fat."
+      : "The muscle is built; the cut strips the fat over it. Most men see a clear six-pack at about 10–12% body fat, and every bit of core work you did on the bulk shows now."}</p>
+    <div class="grid-2"><div class="stat"><span class="t-num">${protein}</span><span class="t-cap">${t ? "g" : "g per kg"} protein a day</span></div>
+      <div class="stat"><span class="t-num">${rate}</span><span class="t-cap">${t ? "kg" : "% bodyweight"} ${bulk ? "gained" : "lost"} a week</span></div></div>
+    <div class="list">${trendRow(kg)}</div>
+    <h3 class="t-head">${bulk ? "How to run the bulk" : "How to run the cut"}</h3>
+    ${ul(plan)}
+    <h3 class="t-head">Why no crunches</h3>
+    ${notice("st:floor", "spine", "Crunches and sit-ups bend your spine under load, which your L5 disc doesn't like. FORGE trains your abs by resisting movement instead: dead bugs, planks, side planks, anti-rotation presses and carries, then knee raises and hollow holds. They work the same muscles, and that strength carries into your pull-ups and dips.")}
+    <p class="t-cap">Based on ${DIET_SOURCES} Not medical advice.</p>`;
+}
+function absRowSub() { return dietPhase() === "bulk" ? "Bulk targets, your weight trend, and why no crunches" : "Cut targets, your weight trend, and why no crunches"; }
+/* Progress → Bodyweight & abs */
+function dietCardLines(kg) {
+  const ph = dietPhase(), t = dietTargets(kg), tr = weightTrend(), v = trendVerdict(tr, kg);
+  const target = t ? `Protein ${t.protein[0]}–${t.protein[1]} g a day · ${ph === "bulk" ? "gain" : "lose"} ${t.rate[0].toFixed(1)}–${t.rate[1].toFixed(1)} kg a week`
+    : `Log it to get your protein and ${ph === "bulk" ? "bulk" : "cut"} targets`;
+  const trend = tr && v ? `Trend ${fmtKg(tr.perWeek)} kg a week · ${({ on: "on plan", slow: "slower than planned", fast: "faster than planned", wrong: v.ph === "bulk" ? "not gaining yet" : "not losing yet" })[v.state]}` : "";
+  const note = ph === "bulk" ? "Bulking: building muscle, abs included, so a cut later shows them. Core work, no crunches." :
+    `Cutting: about ${DIET.cut.deficit} kcal a day under maintenance shows the abs you built. Core work, no crunches.`;
+  return { target, trend, tone: v?.tone, note };
+}
+function fuelFoodNote() {
+  const p = proteinText();
+  return dietPhase() === "bulk"
+    ? `<b>Food still does the work.</b> About 3,200 kcal and ${p} protein a day is what builds size; the shakes just make the protein easy.`
+    : `<b>Food still does the work.</b> On a cut, ${p} protein a day keeps the muscle; the shakes make that easy on fewer calories.`;
+}
+
 /* ============================================================
    FORGE — wiring: render root, nav, actions, inputs, boot
    ============================================================ */
@@ -4692,7 +4827,7 @@ function startQuick() {
 
 const ACTIONS = {
   nav: (el) => { UI.screen = el.dataset.v; UI.remNew = null; UI.trainAnyway = false; closeSheet(); render(); window.scrollTo(0, 0); },
-  sheet: (el) => { UI.planPick = null; UI.countVal = null; openSheet(el.dataset.v); },
+  sheet: (el) => { UI.planPick = null; UI.countVal = null; UI.weightBack = null; openSheet(el.dataset.v); },
   "sheet-close": () => closeSheet(),
   "confirm-yes": () => { const fn = UI.pendingConfirm; closeSheet(); fn && fn(); },
 
@@ -4788,7 +4923,8 @@ const ACTIONS = {
     if (!kg || kg < 25 || kg > 350) { showToast("Enter your weight in kg"); return; }
     S.weights = S.weights.filter((w) => w.date !== todayKey());
     S.weights.push({ date: todayKey(), kg: Math.round(kg * 10) / 10 });
-    save(); closeSheet(); render(); showToast("Weight logged");
+    const back = UI.weightBack; UI.weightBack = null;
+    save(); if (back) openSheet(back); else closeSheet(); render(); showToast("Weight logged");
   },
   cal: (el) => { UI.calOffset = Math.min(0, (UI.calOffset || 0) + Number(el.dataset.v)); renderProgress(); },
   "lib-st": (el) => { UI.libSt = el.dataset.v && UI.libSt !== el.dataset.v ? el.dataset.v : null; renderMoves(); },

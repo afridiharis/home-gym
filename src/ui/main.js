@@ -44,7 +44,7 @@ function startQuick() {
 
 const ACTIONS = {
   nav: (el) => { UI.screen = el.dataset.v; UI.remNew = null; UI.trainAnyway = false; closeSheet(); render(); window.scrollTo(0, 0); },
-  sheet: (el) => { UI.planPick = null; UI.countVal = null; openSheet(el.dataset.v); },
+  sheet: (el) => { UI.planPick = null; UI.countVal = null; UI.weightBack = null; openSheet(el.dataset.v); },
   "sheet-close": () => closeSheet(),
   "confirm-yes": () => { const fn = UI.pendingConfirm; closeSheet(); fn && fn(); },
 
@@ -140,7 +140,8 @@ const ACTIONS = {
     if (!kg || kg < 25 || kg > 350) { showToast("Enter your weight in kg"); return; }
     S.weights = S.weights.filter((w) => w.date !== todayKey());
     S.weights.push({ date: todayKey(), kg: Math.round(kg * 10) / 10 });
-    save(); closeSheet(); render(); showToast("Weight logged");
+    const back = UI.weightBack; UI.weightBack = null;
+    save(); if (back) openSheet(back); else closeSheet(); render(); showToast("Weight logged");
   },
   cal: (el) => { UI.calOffset = Math.min(0, (UI.calOffset || 0) + Number(el.dataset.v)); renderProgress(); },
   "lib-st": (el) => { UI.libSt = el.dataset.v && UI.libSt !== el.dataset.v ? el.dataset.v : null; renderMoves(); },

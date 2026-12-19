@@ -42,7 +42,7 @@ function renderProgress() {
   const workouts = S.log.filter((l) => (l.type === "strength" && l.part !== 1) || l.type === "quick").length;
   const unl = nextUnlocks().slice(0, 3);
   const far = ["vpull", "dip", "push", "squat", "vkr"].map((k) => ({ k, f: cameFar(k) })).filter((x) => x.f);
-  const kg = S.weights.length ? S.weights[S.weights.length - 1].kg : null;
+  const kg = latestKg(), diet = dietCardLines(kg);
 
   $app().innerHTML = `<div class="screen">
     <h1 class="t-title" style="margin-top:6px">Progress</h1>
@@ -80,9 +80,9 @@ function renderProgress() {
     <section class="card"><div class="stack">
       ${S.weights.length >= 2 ? weightSpark() : ""}
       <div class="row between"><div class="col"><span class="t-strong">${kg ? `${kg} kg` : "No weight logged yet"}</span>
-        <span class="t-small">${kg ? `Protein ${Math.round(kg * 1.8)}–${Math.round(kg * 2.2)} g a day · lose ${(kg * 0.005).toFixed(1)}–${(kg * 0.01).toFixed(1)} kg a week` : "Log it to get your protein and deficit targets"}</span></div>
+        <span class="t-small">${diet.target}</span>${diet.trend ? `<span class="t-small" style="color:var(--${diet.tone === "good" ? "good" : "warn"}-ink)">${diet.trend}</span>` : ""}</div>
         <button class="btn btn-tinted btn-sm" data-tone="brand" data-a="sheet" data-v="weight">Log</button></div>
-      <p class="t-small">Visible abs ≈ 10–14% body fat. That's a 300–500 kcal daily deficit plus the core work you're already doing — no crunches needed.</p>
+      <button class="row between" data-a="sheet" data-v="abs" style="text-align:left;width:100%"><span class="t-small">${diet.note}</span>${I("chev-right", "chev")}</button>
     </div></section>
 
     <h2 class="section-title">Badges</h2>

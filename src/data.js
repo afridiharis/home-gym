@@ -386,7 +386,7 @@ const NUDGES = [
   "A 5-minute session still counts. Showing up IS the workout.",
   "Leg symptoms = stop that exercise. Back-only soreness that fades = usually fine.",
   "Walking is the most underrated back medicine there is. 30 minutes, most days.",
-  "Abs are made in the kitchen, revealed by the deficit, protected by the brace.",
+  "Abs are built by the core work, revealed by the cut, protected by the brace.",
   "You don't need motivation, you need the first 60 seconds.",
   "Step DOWN from the bar. Never drop — the landing is where backs get hurt.",
   "Break up sitting every 20–30 minutes. Your disc pressure resets when you stand.",

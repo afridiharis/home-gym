@@ -41,7 +41,7 @@ const defaultState = () => ({
   streak: { current: 0, best: 0, freezes: 0, frozen: {}, lastRepair: null, earnedAt: 0 },
   badges: [],
   weights: [],   // {date, kg}
-  settings: { sound: true, restMain: 120, restAcc: 75, restSpine: 25, alertMin: 15, theme: "auto" },
+  settings: { sound: true, restMain: 120, restAcc: 75, restSpine: 25, alertMin: 15, theme: "auto", diet: "bulk" },
   seenGuide: false,
   createdAt: todayKey(),
   plans: {},         // date -> {mode: "one"|"split", dayType?: a session swapped in for today}
@@ -133,6 +133,7 @@ function sanitizeState(p) {
     sound: se.sound !== false, restMain: Math.round(numOr(se.restMain, 120, 30, 600)),
     restAcc: Math.round(numOr(se.restAcc, 75, 15, 600)), restSpine: Math.round(numOr(se.restSpine, 25, 5, 120)),
     alertMin: Math.round(numOr(se.alertMin, 15, 0, 120)), theme: ["auto", "dark", "light"].includes(se.theme) ? se.theme : "auto",
+    diet: se.diet === "cut" ? "cut" : "bulk",
   };
   s.seenGuide = !!p.seenGuide;
   s.createdAt = isDateKey(p.createdAt) ? p.createdAt : todayKey();

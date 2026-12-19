@@ -25,9 +25,9 @@ const FUEL = {
     url: "https://appliednutrition.uk/products/critical-whey", max: 3,
     how: [
       "<b>One shake = 2 scoops (33 g)</b> in 250–300 ml cold milk or water: about 24 g protein. The scoops are small, so it's always two.",
-      "Your day's total protein matters most (150–170 g). Have it within a couple of hours of training; there's no 30-minute window.",
+      "Your day's total protein matters most ({protein}). Have it within a couple of hours of training; there's no 30-minute window.",
       "On rest days, have a shake only when food leaves you short. Two or three shakes a day is the most worth having.",
-      "Shaken with 300 ml whole milk it's about 320 kcal and 34 g protein, which helps the bulk. Water works if you're full.",
+      "Shaken with 300 ml whole milk it's about 320 kcal and 34 g protein, handy on a bulk. With water it's about 120 kcal, better on a cut or when you're full.",
       "Lots of dairy can mean gas. Fewer shakes or lactose-free milk sorts it.",
     ] },
   casein: { name: "Casein", icon: "pm", attr: 'data-st="dips"', dose: "2 scoops", per: 30, unit: "g", protein: 24, kcal: 103, tub: 1800, tubLabel: "1.8 kg bag",
@@ -37,7 +37,7 @@ const FUEL = {
       "<b>2 scoops (30 g) about 30 minutes before bed</b>, shaken with 300 ml milk: about 34 g protein.",
       "It digests slowly, so your muscles get protein through the night. The studies used 30–40 g protein before sleep, which the milk gets you to. With water it's 24 g, still fine if the day's total is met.",
       "It's thick. The label says up to 500 ml liquid, but 300 ml means less to drink before bed; less still makes a pudding.",
-      "Forgot it at night? Have it in the day instead. It counts toward your protein like any other, and it won't make you fat: its calories just count toward the bulk.",
+      "Forgot it at night? Have it in the day instead. It counts toward your protein like any other, and it won't make you fat: its calories just count toward the day's total.",
     ] },
   d3: { name: "Vitamin D3", icon: "pill", attr: 'data-tone="warn"', dose: "1 tablet", per: 1, unit: "tablet", protein: 0, tub: 120, tubLabel: "120 tablets",
     serving: "1 tablet (25 µg)", when: "with lunch", product: "Healthspan Elite Vitamin D3",
@@ -169,7 +169,7 @@ function fuelSlotCopy(slot, dateKey) {
   }
   if (slot === "fuelNight") return ["Casein before bed", "2 scoops in 300 ml milk: about 34 g of slow protein for the night. Rinse the shaker after."];
   const plusC = fuelDue("creatine") && !fuelTaken("creatine");
-  return ["Shake time", `2 scoops of whey${plusC ? " + your 5 g creatine" : ""}: ${FUEL.whey.protein} g protein toward today's 150–170 g.`];
+  return ["Shake time", `2 scoops of whey${plusC ? " + your 5 g creatine" : ""}: ${FUEL.whey.protein} g protein toward today's ${proteinText()}.`];
 }
 const fuelRemindOn = () => !!(S.fuel.on && S.fuel.remind);
 const fuelSlotTime = (slot) => (slot === "fuelNight" ? S.fuel.nightTime : S.fuel.dayTime);
@@ -243,3 +243,72 @@ function buildFuelICS() {
   lines.push("END:VCALENDAR");
   return lines.map(icsFold).join("\r\n") + "\r\n";
 }
+
+/* ---------- diet phase: bulk (build the muscle, abs included) or cut (reveal it) ----------
+   Rates are % of bodyweight a week (Iraki 2019; Helms 2014). Protein is g per kg bodyweight a day:
+   on a bulk the gain levels off around 1.6 (Morton 2018), so 1.8–2.0 leaves a margin;
+   a cut needs more to keep the muscle (Helms 2014: about 1.8–2.7). */
+const DIET = {
+  bulk: { protein: [1.8, 2.0], rate: [0.25, 0.5], step: "150–200" },
+  cut: { protein: [2.0, 2.4], rate: [0.5, 1], deficit: "500–750", step: "150–200" },
+};
+const DIET_SOURCES = "Iraki 2019 and Helms 2023 (rate of gain, surplus size), Garthe 2013 (big surpluses add mostly fat), Morton 2018 (protein), Helms 2014 (cutting), Kreider 2017 and Hultman 1996 (creatine water), Dorado 2012 (ab muscle growth), NICE NG246 (waist under half your height). No study pins the body fat at which abs show; 10–12% is the coaches' figure.";
+const DIET_TREND_DAYS = 21, DIET_TREND_MIN = 7, DIET_TREND_SPAN = 14;
+function dietPhase() { return S.settings?.diet === "cut" ? "cut" : "bulk"; }
+function latestKg() { return S.weights.length ? S.weights[S.weights.length - 1].kg : null; }
+function dietTargets(kg = latestKg()) {
+  const d = DIET[dietPhase()];
+  if (!kg) return null;
+  return { protein: d.protein.map((g) => Math.round(kg * g)), rate: d.rate.map((r) => kg * r / 100) };
+}
+/* the day's protein goal as text: from the latest weight, else the 84 kg figures */
+function proteinText() {
+  const t = dietTargets();
+  return t ? `${t.protein[0]}–${t.protein[1]} g` : dietPhase() === "bulk" ? "150–170 g" : "170–200 g";
+}
+/* kg a week from a least-squares line through the last 3 weeks of weigh-ins
+   (smooths out day-to-day water swings); null until there are enough of them */
+function weightTrend(today = todayKey()) {
+  const day = (k) => { const [y, m, d] = k.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+  const t0 = day(today);
+  const pts = S.weights.map((w) => ({ x: day(w.date) - t0, y: w.kg })).filter((p) => p.x <= 0 && p.x > -DIET_TREND_DAYS);
+  if (pts.length < DIET_TREND_MIN) return null;
+  const span = pts[pts.length - 1].x - pts[0].x;
+  if (span < DIET_TREND_SPAN) return null;
+  const mx = pts.reduce((a, p) => a + p.x, 0) / pts.length, my = pts.reduce((a, p) => a + p.y, 0) / pts.length;
+  const sxx = pts.reduce((a, p) => a + (p.x - mx) ** 2, 0), sxy = pts.reduce((a, p) => a + (p.x - mx) * (p.y - my), 0);
+  return { perWeek: sxy / sxx * 7, n: pts.length, span };
+}
+/* creatine pulls water into the muscles while they fill (about 4 weeks at 5 g a day), so the
+   weight trend runs high until its whole 3-week window is past that: returns the date it's clean */
+function creatineFilling(today = todayKey()) {
+  if (!S.fuel?.items?.creatine) return null;
+  const first = Object.keys(S.fuel.log || {}).filter((k) => S.fuel.log[k]?.creatine?.length).sort()[0];
+  if (!first) return null;
+  const clean = dayShift(first, FUEL_SATURATE_DAYS + DIET_TREND_DAYS);
+  return clean > today ? clean : null;
+}
+/* how the trend compares with the phase's target rate. Compared at the 0.1 kg the app shows,
+   so a trend never looks inside the range while being called fast or slow */
+function trendVerdict(tr = weightTrend(), kg = latestKg()) {
+  const t = dietTargets(kg);
+  if (!tr || !t) return null;
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const ph = dietPhase(), bulk = ph === "bulk", lo = r1(t.rate[0]), hi = r1(t.rate[1]);
+  const v = r1(bulk ? tr.perWeek : -tr.perWeek), mid = r1((t.rate[0] + t.rate[1]) / 2);
+  const step = DIET[ph].step, hold = "Hold any change for two weeks before judging it.";
+  const fill = bulk && creatineFilling(), water = fill ? ` Part of this is creatine water until about ${fmtDate(fill)}.` : "";
+  if (v <= 0) return { tone: "warn", ph, state: "wrong", say: bulk
+    ? `You're not gaining yet. If that holds for two more weeks, eat about 300 kcal more a day (a bigger step, since nothing is moving): make your whey shake with whole milk and add a small snack. Just switched to bulking? The trend covers the last 3 weeks, so it lags.`
+    : `You're not losing yet. If that holds for two more weeks, eat about 300 kcal less a day. Just switched to cutting? The trend covers the last 3 weeks, so it lags.` };
+  if (v < lo) return { tone: "warn", ph, state: "slow", say: bulk
+    ? `Slower than the plan.${fill ? " Some of it is creatine water too, so the real gain is slower still." : ""} If it stays like this for two more weeks, eat about ${step} kcal more a day (make your whey shake with whole milk instead of water). ${hold}`
+    : `Slower than the plan. If it stays like this for two more weeks, eat about ${step} kcal less a day. ${hold}` };
+  if (v > hi) return { tone: "warn", ph, state: "fast", say: bulk
+    ? fill ? `Faster than the plan, but it's early: creatine fills your muscles with water over the first 4 weeks, and the trend needs 3 more after that. Leave your food alone until ${fmtDate(fill)}, then judge it.`
+      : `Faster than the plan, so more of it is fat. If it stays like this for two more weeks, eat about ${step} kcal less a day. ${hold}`
+    : `Faster than the plan. The first couple of weeks of a cut drop water, so if it stays like this for two more weeks, eat about ${step} kcal more a day: faster costs muscle and strength. ${hold}` };
+  if (bulk && v > mid) return { tone: "good", ph, state: "on", say: `On plan, at the faster end. That's fine; or trim about 100–150 kcal a day to stay in the lower half, where more of the gain is muscle.${water}` };
+  return { tone: "good", ph, state: "on", say: `Right on plan. Keep eating the way you are.${water}` };
+}
+const fmtKg = (v) => { const r = Math.round(v * 10) / 10; return `${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r).toFixed(1)}`; };

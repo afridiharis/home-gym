@@ -228,14 +228,7 @@ const SHEETS = {
       <p class="t-body">FORGE keeps count for you: about 20 hard sets a day is a big day, 26 is the ceiling, and 10–20 per muscle per week is the sweet spot. Walks and Spine Resets don't count against any of it.</p>
       <p class="t-cap">Sources: split-session studies (Häkkinen 1994, Hartman 2007), volume dose–response (Schoenfeld 2017), recovery time-course (MacDougall 1995).</p>`;
   },
-  abs() {
-    const kg = S.weights.length ? S.weights[S.weights.length - 1].kg : null;
-    return `${sheetTop("The abs maths")}
-      <p class="t-body">Visible abs are ~10–14% body fat for most men. The core work you're doing builds them; the deficit reveals them.</p>
-      <div class="grid-2"><div class="stat"><span class="t-num">${kg ? `${Math.round(kg * 1.8)}–${Math.round(kg * 2.2)}g` : "1.8–2.2 g/kg"}</span><span class="t-cap">protein a day</span></div>
-        <div class="stat"><span class="t-num">300–500</span><span class="t-cap">kcal deficit a day</span></div></div>
-      ${ul(["Lose about 0.5–1% of bodyweight a week — faster costs strength.", "Weigh daily, judge by the weekly average.", "Take a week at maintenance every 6–8 weeks.", "If pull-up numbers drop two weeks running, eat a bit more."])}`;
-  },
+  abs() { return absSheet(); },
   guide() {
     return `${sheetTop("iPhone setup")}
       <div class="list">

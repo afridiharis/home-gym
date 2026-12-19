@@ -94,11 +94,11 @@ A flare resets you a phase. That's the system working, not failing.
 
 ## The abs equation
 
-Abs become visible around **10–14% body fat** — that part is diet:
+Abs are a muscle: the core work and enough food build them, and a lower body fat shows them (a clear six-pack at about **10–12%** for most men; no study pins the number). So it runs in two phases, and the app's "The abs maths" sheet switches between them:
 
-- **Deficit:** 300–500 kcal/day → lose 0.5–1% of bodyweight per week. Faster eats your strength.
-- **Protein:** ~1.8–2.2 g per kg bodyweight daily (the app computes your numbers).
-- Weigh daily, judge weekly averages. Diet break at maintenance every 6–8 weeks. If pull-up numbers drop two weeks running, eat a little more.
+- **Bulk first (now):** gain 0.25–0.5% of bodyweight a week (about 0.2–0.4 kg), aiming for the lower half; start around 3,200 kcal and let the 3-week weight trend steer, changing by 150–200 kcal and holding each change two weeks. Ignore a fast start: creatine takes about 4 weeks to fill the muscles with water, and the app waits until the trend is past it. Protein ~1.8–2.0 g/kg: the average benefit levels off around 1.6 (Morton 2018), so this leaves a margin. Measure the waist every week or two; switch to the cut when it is 4–5 cm up on the start or the ab outline has gone, and at the latest when it nears half your height (the NICE health line).
+- **Cut later:** about 500–750 kcal/day under maintenance → lose 0.5–1% of bodyweight a week, slower as you get leaner. Protein ~2.0–2.4 g/kg. A week at maintenance every 6–8 weeks helps hunger. If pull-up numbers drop two weeks running, eat a little more.
+- Weigh most mornings, judge the trend. Sources: Iraki 2019, Helms 2014 and 2023, Garthe 2013, Morton 2018, NICE NG246.
 - Only broadly-supported extras: creatine 3–5 g/day, vitamin D. Sleep 7–9h — it's a training variable.
 
 ## Consistency system (the actual hard part)
